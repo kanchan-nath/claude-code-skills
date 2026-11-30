@@ -13,6 +13,7 @@ import os
 import subprocess
 import sys
 import tempfile
+from datetime import date
 
 DEFAULT_DB_ID = "4284ee2e9d6c8149b512fc6f820e714a"
 NOTION_VERSION = "2022-06-28"
@@ -149,6 +150,7 @@ def build_properties(item: dict, file_id: str | None, filename: str | None) -> d
     if item.get("skills_not_learned"):
         props["Skills Not Learned"] = {"multi_select": [{"name": s} for s in item["skills_not_learned"]]}
 
+    props["Date"] = {"date": {"start": item.get("date") or date.today().isoformat()}}
     for prop_name, key in [
         ("Deadline", "deadline"),
         ("Applied Date", "applied_date"),

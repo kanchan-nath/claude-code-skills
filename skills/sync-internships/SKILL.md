@@ -46,7 +46,7 @@ Use `scripts/sync_to_notion.py` (uses Notion REST API directly via `curl` — av
 python3 skills/sync-internships/scripts/sync_to_notion.py --input /tmp/sync_items.json --database-id 4284ee2e9d6c8149b512fc6f820e714a
 ```
 
-JSON item keys: `company_role`, `status`, `platform`, `role_type`, `work_mode`, `trust`, `stipend`, `min_stipend_inr`, `duration`, `ats_score`, `pdf_path`, `matched_skills`, `skills_not_learned`, `deadline`, `applied_date`, `followup_date`, `jd_link`, `company_website`, `notes`.
+JSON item keys: `date` (defaults to today's ISO date), `company_role`, `status`, `platform`, `role_type`, `work_mode`, `trust`, `stipend`, `min_stipend_inr`, `duration`, `ats_score`, `pdf_path`, `matched_skills`, `skills_not_learned`, `deadline`, `applied_date`, `followup_date`, `jd_link`, `company_website`, `notes`.
 
 ## 5. Final Verification & Report
 
