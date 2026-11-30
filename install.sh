@@ -24,6 +24,7 @@ AVAILABLE_SKILLS=(
   "seo"
   "shorts-script-writer"
   "sparke-codestyle"
+  "sync-internships"
   "update-claude-skills"
 )
 

@@ -1,6 +1,6 @@
 # Claude Code & Agent Skills 🧠⚡
 
-[![Skills Count](https://img.shields.io/badge/Skills-17%20Available-blue.svg)](skills.json)
+[![Skills Count](https://img.shields.io/badge/Skills-18%20Available-blue.svg)](skills.json)
 [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
 [![Compatible](https://img.shields.io/badge/Compatible-Claude%20Code%20%7C%20Antigravity%20%7C%20Cursor%20%7C%20OpenHands-orange.svg)](#)
 [![Validation](https://github.com/kanchan-nath/claude-code-skills/actions/workflows/validate-skills.yml/badge.svg)](https://github.com/kanchan-nath/claude-code-skills/actions)
@@ -76,6 +76,7 @@ curl -fsSL https://raw.githubusercontent.com/kanchan-nath/claude-code-skills/mai
 | [`seo`](skills/seo/SKILL.md) | Web Development | `/seo`, `"seo review"`, `"audit this file for seo"` | Technical SEO auditor for frontend files (Next.js, HTML) and full repository audits with prioritized fixes. |
 | [`shorts-script-writer`](skills/shorts-script-writer/SKILL.md) | Video & Scriptwriting | `"shorts script"`, `"reels script"`, `"under 60s"` | Transforms rough notes and bullet points into high-hook, natural spoken scripts for YouTube Shorts & Reels (<60s). |
 | [`sparke-codestyle`](skills/sparke-codestyle/SKILL.md) | Backend Architecture | `"sparke codestyle"`, backend code reviews | Backend codestyle and architectural standard enforcement (Express, Zod, BullMQ, Mongoose, Prisma). |
+| [`sync-internships`](skills/sync-internships/SKILL.md) | Career & Jobs | `/sync-internships`, `"sync internships to notion"` | Audits live job URLs for missed unlearned skills, selects best 1-page PDFs, and uploads rows + PDFs into Notion. |
 | [`update-claude-skills`](skills/update-claude-skills/SKILL.md) | Repo & Skill Ops | `/update-claude-skills`, `"update skill"`, `"add skill to repo"` | Autonomous ingest and sync workflow for publishing updated or new skills to this repository and GitHub. |
 
 ---

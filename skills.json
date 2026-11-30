@@ -2,7 +2,7 @@
   "repository": "https://github.com/kanchan-nath/claude-code-skills",
   "description": "Production AI Agent Skills for Claude Code, Antigravity, OpenHands, and Agentic Workflows.",
   "version": "1.0.0",
-  "total_skills": 17,
+  "total_skills": 18,
   "skills": [
     {
       "name": "cold-email",
@@ -115,6 +115,13 @@
       "triggers": "`/ApiResponse`, `/folder`, `/Express`",
       "description": "Kanchan's Spark.E backend codestyle guide. Enforces exact patterns from the live codebase: ESM imports, asyncHandler wrapper, ApiError/ApiResponse classes, Zod safeParse validation, named exports, Mongoose + Prisma dual-DB conventions, BullMQ queue patterns, logger usage, and file/folder naming. Use this skill whenever writing or editing any Node.js/Express backend code for the Spark.E project \u2014 controllers, routes, middlewares, validators, services, models, workers, or queue files. Trigger on phrases like \"write a controller\", \"add a route\", \"new service\", \"follow my style\", \"/codestyle\", or any Spark.E backend code task.",
       "path": "skills/sparke-codestyle/SKILL.md"
+    },
+    {
+      "name": "sync-internships",
+      "category": "Career & Jobs",
+      "triggers": "`/sync-internships`, `sync internships to notion\\`",
+      "description": "Use when syncing opportunity-finder results and tailored resume PDFs into Kanchan's Notion Internship Applications Tracker, independently verifying every live job URL for missed Skills Not Learned gaps and uploading the best PDF per company. Trigger on /sync-internships, \\\"sync internships to notion\\\", or pasting opportunity-finder picks with resume folders.",
+      "path": "skills/sync-internships/SKILL.md"
     },
     {
       "name": "update-claude-skills",

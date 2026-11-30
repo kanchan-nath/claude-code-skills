@@ -33,6 +33,7 @@ CATEGORY_MAP = {
     "seo": "Web Development",
     "shorts-script-writer": "Video & Scriptwriting",
     "sparke-codestyle": "Backend Architecture",
+    "sync-internships": "Career & Jobs",
     "update-claude-skills": "Repo & Skill Ops"
 }
 

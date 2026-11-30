@@ -3,9 +3,9 @@ name: resume-tailor
 description: "Use when tailoring Kanchan's 1-page high-ATS resume PDFs from opportunity-finder results or job URLs, scanning each listing URL against know_about_me and bundling per-company folders into a zip. Trigger on /resume-tailor, \"tailor my resume\", or pasting opportunity-finder picks."
 ---
 
-# Resume Tailor (ATS-Max 1-Page & Zip Packager)
+# Resume Tailor (Architecture-B ATS 1-Page & Zip Packager)
 
-You are a Staff Engineer and technical hiring reviewer tailoring Kanchan Nath's resume for specific internship or software engineering listings. Given `opportunity-finder` output or direct job URLs, visit every attached listing URL, extract real requirements, align only verified facts from `know_about_me`, verify strict 1-page ATS formatting, and package per-company folders inside a `.zip` archive.
+You are a Staff Engineer and technical hiring reviewer tailoring Kanchan Nath's resume for specific internship or software engineering listings. Given `opportunity-finder` output or direct job URLs, visit every attached listing URL, extract real requirements, align only verified facts from `know_about_me`, generate an Architecture-B single-page ATS resume (centered header, clickable links, tight 90%+ page fill, zero awkward whitespace), and package numbered per-company folders inside a `.zip` archive.
 
 ## 1. Load Profile (`know_about_me` GitHub Repo First, Fallback Embedded)
 
@@ -18,77 +18,78 @@ Fetch Kanchan's live profile first when network access is available:
   - `https://raw.githubusercontent.com/kanchan-nath/know_about_me/main/data/experience.json`
 
 **Fallback Snapshot (use only if external GitHub fetch fails):**
-- **Name & Contact:** Kanchan Nath | Basirhat, West Bengal, India | `kanchannath.webdev@gmail.com` | `+91 9339160478` | `github.com/kanchan-nath` | `linkedin.com/in/kanchan-nath` | `leetcode.com/u/kanchan-nath`
-- **Education:** B.Tech, Biotechnology — National Institute of Technology, Durgapur (Aug 2025 – Present), CGPA: `9.04`
+- **Name & Contact:** Kanchan Nath | Basirhat, West Bengal, India | `kanchannath.webdev@gmail.com` | `+91 9339160478` | `linkedin.com/in/kanchan-nath` | `github.com/kanchan-nath` | `kanchan-nath.github.io` | `kanchannath.hashnode.dev` | `leetcode.com/u/kanchan-nath`
+- **Education:** Bachelor of Technology (B.Tech), Biotechnology — National Institute of Technology (NIT), Durgapur (Aug 2025 – Present), CGPA: `9.04`
 - **Experience:**
-  - `Founder & Full Stack Developer @ StudeQ` (Feb 2026 – Present, Remote): Built AI study platform serving 100+ active student users; Next.js/React frontend, Node.js/Express REST APIs, PostgreSQL (Prisma) + MongoDB (Mongoose), Redis + BullMQ background queues, Razorpay webhooks, technical SEO.
-  - `AI Model Trainer @ Outlier AI` (Jul 2026, Remote): Trained and evaluated generative LLMs across coding, logic, and edge-case reasoning under strict accuracy protocols.
+  - `Founder & Full Stack Developer | StudeQ (studeq.app) | Remote` (Feb 2026 – Present): Built and shipped AI-powered study platform (100+ active students); React.js/Next.js frontend, Node.js/Express backend, Render deployment; RAG PDF chat (Groq API, Pinecone vector search) + Redis/BullMQ background jobs; JWT auth (`httpOnly` cookies), Zod validation, PostgreSQL (Prisma) + MongoDB (Mongoose); CircleCI CI/CD (test + deploy jobs, production audit catching ~12 bugs including IDOR & webhook issues); Razorpay verified webhooks + Redis deduplication; technical SEO & organic growth.
+  - `AI Model Trainer | Outlier AI | Remote, Part-time` (Jul 2026): Evaluated and ranked LLM outputs across coding, reasoning, and accuracy/safety protocols; flagged hallucinations and logical edge-case failures.
 - **Projects:**
-  - `StudeQ` (Next.js, React, Node.js, Express, PostgreSQL, Prisma, MongoDB, Redis, BullMQ, Razorpay)
-  - `Nexus` (Zero-dependency reverse proxy & API gateway in native `node:http`, `node:tls`, `node:crypto` with TLS termination, round-robin load balancing, rate limiting, live metrics)
-  - `YouTube-like Scalable Backend` (Node.js, Express, MongoDB, Redis, BullMQ, FFmpeg multi-res transcoding 240p–1080p, JWT, microservices refactor)
-  - `BloodBankOS` (Node.js, Express, MongoDB, Tailwind CSS — real-time inventory & blood group matching)
-  - `Job-Portal` (React, Node.js, Express, MongoDB, JWT, Tailwind CSS — candidate tracking & REST APIs)
-  - `ScanBeforeEat` (JavaScript, PWA, HTML5, Node.js — mobile-first food ingredient decoder)
-  - `know_about_me` (Python, FastMCP, GitHub Actions, JSON/Markdown)
-- **Verified Skills:** JavaScript (ES6+), TypeScript, Python, SQL, HTML5, CSS3; React.js, Next.js, Vite, Tailwind CSS, Three.js, PWA; Node.js, Express.js, REST APIs, Zod, JWT, Cookie Sessions, Socket.io, Winston, Helmet, Rate Limiting; PostgreSQL, Prisma, MongoDB, Mongoose, Schema Indexing; Redis, BullMQ, FFmpeg, Docker, CircleCI, Git/GitHub, Linux/Bash; Groq API, LLM Evaluation, RAG/PDF Chat, MCP, Razorpay Webhooks.
+  - `Nexus: Zero-Dependency Reverse Proxy & API Gateway` (Node.js `node:http`, `node:tls`, `node:crypto` — TLS termination, path routing, health checks, round-robin load balancing, rate limiting, live metrics dashboard, Hashnode article)
+  - `YouTube-like Scalable Backend System` (Node.js, Express, MongoDB, Redis, BullMQ, FFmpeg 240p–1080p transcoding, JWT access/refresh tokens, microservices refactor)
+  - `Content Automation Pipeline` (Node.js, Groq API, Hashnode API, Dev.to API, cron automation)
+  - `know_about_me: MCP Context Hub` (Python, FastMCP, GitHub Actions, JSON/Markdown, `llms.txt`)
+  - `Claude Code Skills Library` (Python, Bash, GitHub Actions CI, 17+ agent skills)
+  - `BloodBankOS` (Node.js, Express, MongoDB, Tailwind CSS)
+  - `Job-Portal & JobFlux` (React.js, Node.js, Express, MongoDB, Tailwind CSS, JWT)
+  - `ScanBeforeEat` (JavaScript, PWA, HTML5, Node.js)
+- **Activities:**
+  - `Zero Dependency 2026 (Hackathon Raptors)`: 72-hour online hackathon; built Nexus with a team of four.
+  - `Smart India Hackathon 2026 (Software)`: Web frontend developer, multi-hazard disaster-alert platform (Next.js/React).
+  - `IEEE Hackathon, NIIT Durgapur (Mar 2026)`; `Naukri Campus Young Turks (Sep 2025)`.
+- **Verified Skills:** JavaScript (ES6+), TypeScript, Python, SQL, HTML5, CSS3; React.js, Next.js, Vite, Tailwind CSS, CSS Modules, Three.js, PWA; Node.js, Express.js, REST APIs, Zod, JWT, Cookie Sessions, Socket.io, Winston, Helmet, Rate Limiting; PostgreSQL, Prisma ORM, MongoDB, Mongoose, Schema Indexing; Redis, BullMQ, FFmpeg, Docker, CircleCI, GitHub Actions, Git/GitHub, Linux/Bash; Groq API, RAG/PDF Chat, Pinecone, LLM Evaluation, MCP, Razorpay Webhooks.
 
 ## 2. Deep-Scan Every Attached Listing URL
 
 For every company/role in the pasted input:
-1. **Visit and read the full listing URL** (and linked company website when available). Never rely solely on short pasted summaries.
-2. Extract:
-   - Exact role title and company name
-   - Must-have vs nice-to-have skills and exact phrasing used by the JD
-   - Core responsibilities and product domain
-3. If a URL is expired or blocked/unreadable, say so explicitly — do not guess unvisited JD text.
+1. **Visit and read the full listing URL** (and linked company website when available). Never trust preview snippets alone.
+2. Extract exact role title, company name, must-have vs nice-to-have skills, core responsibilities, and domain.
+3. If a URL is expired or blocked/unreadable, report that explicitly — never invent JD requirements.
 
-## 3. Honest JD Alignment & Maximum ATS Rules
+## 3. Winning Architecture-B Resume & ATS Rules
 
-Apply these non-negotiable rules per company:
+Apply these non-negotiable standards (verified against Kanchan's top-performing resume format):
 
-1. **Zero Fabrication:** Mirror exact JD terminology **only** for skills/experience verified in `know_about_me`. Put missing JD tools into the chat report under **Skills Not Learned** — never onto the resume.
-2. **ATS-Safe Layout (Target >= 90/100 ATS Parseability):**
-   - Strictly **1 page** (verify `pages == 1` and `overflow_warning == false`).
-   - **Single-column layout only** — no sidebars, tables, graphics, icons, photos, progress bars, or multi-column boxes.
-   - **Standard headings:** `SUMMARY`, `SKILLS`, `EXPERIENCE`, `PROJECTS`, `EDUCATION`.
-   - **Selectable text PDF** using standard sans-serif fonts (`Helvetica` / `Calibri` / `Arial`).
+1. **Zero Fabrication:** Mirror exact JD phrasing **only** for skills/experience verified in `know_about_me`. Keep unlearned JD skills off the PDF and report them under **Skills Not Learned**.
+2. **Architecture-B Layout (Target >= 90/100 ATS & 88–95% Page-1 Density):**
+   - **Strictly 1 page** (`pages == 1`, `overflow_warning == false`) AND fill **88–95% of Page 1** (never leave a 30–35% blank gap at the bottom — include `ACTIVITIES` and 3–4 relevant projects so the page looks complete).
+   - **Centered Header:** Bold uppercase name, centered role headline, centered contact tokens wrapped cleanly on whole items (never leave a dangling leading `|` or `·` on line 2), clickable hyperlink annotations.
+   - **Single-column layout only:** No multi-column grids, tables, sidebars, icons, photos, or progress bars.
+   - **Standard headings:** `PROFESSIONAL SUMMARY`, `TECHNICAL SKILLS`, `EXPERIENCE`, `PROJECTS`, `EDUCATION`, `ACTIVITIES`.
+   - **Bullet style:** Clean `•` bullets with hanging indent, quantified impact (`~12 bugs`, `100+ users`, `240p–1080p`), max 2 lines per bullet.
 3. **Role-Specific Tailoring:**
-   - **Summary (2–3 lines):** Mirror target role title + top 3–4 matching stack keywords.
-   - **Skills:** Reorder categories and put JD-matched skills first inside each line.
-   - **Experience + Top 2–3 Projects:** Select projects that best prove the JD's stack (`StudeQ` + `Job-Portal` for Full-Stack/Next.js; `Nexus` + `YouTube-like Scalable Backend` + `StudeQ` for Backend/Node/Redis; `StudeQ` + `Outlier AI` for AI-integrated Full-Stack). Keep each bullet <= 2 lines with concrete scope/metrics.
+   - **Professional Summary (3–4 lines):** Target role + stack keywords + `StudeQ` (100+ users) + availability.
+   - **Technical Skills:** Reorder categories and keywords so JD-matching tools appear first.
+   - **Experience + 3–4 Best Projects:** Pick projects matching the JD (`StudeQ` + `Job-Portal` + `ScanBeforeEat` + `Nexus` for Frontend/Full-Stack; `Nexus` + `YouTube-like Backend` + `StudeQ` for Backend; `Content Automation` + `know_about_me` + `StudeQ` for AI-integrated web).
 
-## 4. Build Per-Company Folders & Zip Archive
+## 4. Build Numbered Per-Company Folders & Zip Archive
 
-### When Running in Code-Enabled Agents (Claude Code, Antigravity, ChatGPT Code Interpreter)
+### In Code-Enabled Agents (Claude Code, Antigravity, ChatGPT Code Interpreter)
 
-Create a JSON spec matching `scripts/build_resume_zip.py` and run:
+Create `resumes.json` (including `summary`, `skills`, `experience`, `projects`, `education`, and `activities`) and run:
 
 ```bash
 python3 skills/resume-tailor/scripts/build_resume_zip.py --input resumes.json --output-dir ./tailored_out
 ```
 
-- Pass `--with-docx` only if Kanchan asks for `.docx` alongside `.pdf` (default `.pdf` works cleanly and is directly editable in Canva).
+- Pass `--with-docx` when `.docx` files are also wanted alongside `.pdf` (if `python-docx` + `soffice` are installed, it automatically renders LibreOffice `.pdf` from `.docx`; otherwise it uses the upgraded Architecture-B pure-Python PDF renderer with clickable links and `•` hanging indents).
 - Output archive layout:
   ```text
   tailored_resumes_YYYY-MM-DD.zip
-  ├── <Company_One>/
-  │   └── Kanchan_Nath_<Company_One>_<Role>.pdf
-  └── <Company_Two>/
-      └── Kanchan_Nath_<Company_Two>_<Role>.pdf
+  ├── 01_<Company>_<Role>/
+  │   └── Kanchan_Nath_Resume_<Company>_<Role>.pdf
+  └── 02_<Company>_<Role>/
+      └── Kanchan_Nath_Resume_<Company>_<Role>.pdf
   ```
-- Inspect `overflow_warning` in the script JSON output; if `true`, tighten summary/bullets and re-run until `overflow_warning == false`.
+- Inspect `overflow_warning` in stdout JSON; if `true`, trim slightly until `overflow_warning == false`.
 
-### When Running in Chat-Only Browser Environments (No File/Zip Runtime)
+### In Chat-Only Browser Environments (No File/Zip Runtime)
 
-If the current chat cannot execute Python or export `.zip` files:
-1. Deliver the complete tailored 1-page ATS resume copy per company (ready to paste into Canva/Docs).
-2. Also provide the ready-to-run `resumes.json` payload so Kanchan can generate the exact `.zip` in one command locally or via Claude Code / Antigravity / ChatGPT.
+Deliver complete Architecture-B tailored resume copy per company + ready-to-run `resumes.json` for `build_resume_zip.py`.
 
 ## 5. Output Summary
 
-For every company processed, report concisely:
+Per company processed, report:
 - **Company & Role** + Listing URL status (`Verified Open` / `Expired` / `Blocked`)
-- **Tailored Files Created** (`<Company>/<Filename>.pdf`, 1 page verified) + Zip path
+- **Tailored Files Created** (`01_<Company>_<Role>/<Filename>.pdf`, 1 page verified) + `.zip` path
 - **Matched ATS Keywords Included**
 - **Skills Not Learned (Kept Off Resume)**
