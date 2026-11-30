@@ -1,6 +1,6 @@
 # Claude Code & Agent Skills 🧠⚡
 
-[![Skills Count](https://img.shields.io/badge/Skills-15%20Available-blue.svg)](skills.json)
+[![Skills Count](https://img.shields.io/badge/Skills-16%20Available-blue.svg)](skills.json)
 [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
 [![Compatible](https://img.shields.io/badge/Compatible-Claude%20Code%20%7C%20Antigravity%20%7C%20Cursor%20%7C%20OpenHands-orange.svg)](#)
 [![Validation](https://github.com/kanchan-nath/claude-code-skills/actions/workflows/validate-skills.yml/badge.svg)](https://github.com/kanchan-nath/claude-code-skills/actions)
@@ -58,6 +58,7 @@ curl -fsSL https://raw.githubusercontent.com/kanchan-nath/claude-code-skills/mai
 | [`linkedin-orchestrator`](skills/linkedin-orchestrator/SKILL.md) | Social Publishing | `"post to linkedin"`, `"linkedin orchestrator"` | Automates LinkedIn API authentication, draft verification, linter scoring (100/100 SHIP), and publishing. |
 | [`linkedin-post-image`](skills/linkedin-post-image/SKILL.md) | Media Design | `"post image"`, `"carousel design"`, `"visual asset"` | Generates styled image templates and visual assets for high-performing LinkedIn posts and carousels. |
 | [`motion-prompt-director`](skills/motion-prompt-director/SKILL.md) | AI Video & Motion | `"write a Flow prompt"`, `"storyboard this"`, `"motion prompt"` | Production-ready prompt pack for AI video and motion graphics (Google Flow, Runway, Kling, Sora, Luma, Pika). |
+| [`opportunity-finder`](skills/opportunity-finder/SKILL.md) | Career & Jobs | `/opportunity-finder`, `"find opportunities"`, `"scan this tab"` | Dynamic opportunity scout for Internshala, Indeed, Naukri (paid Frontend/Backend/Full Stack roles), and Unstop (free online solo hackathons with certificates). |
 | [`referral`](skills/referral/SKILL.md) | Career & Outreach | `"referral"`, `"refer a friend"`, `"invite link"` | Click-worthy referral promotion packages: LinkedIn post + companion WhatsApp forward message. |
 | [`seo`](skills/seo/SKILL.md) | Web Development | `/seo`, `"seo review"`, `"audit this file for seo"` | Technical SEO auditor for frontend files (Next.js, HTML) and full repository audits with prioritized fixes. |
 | [`shorts-script-writer`](skills/shorts-script-writer/SKILL.md) | Video & Scriptwriting | `"shorts script"`, `"reels script"`, `"under 60s"` | Transforms rough notes and bullet points into high-hook, natural spoken scripts for YouTube Shorts & Reels (<60s). |

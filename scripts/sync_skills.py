@@ -27,6 +27,7 @@ CATEGORY_MAP = {
     "linkedin-orchestrator": "Social Publishing",
     "linkedin-post-image": "Media Design",
     "motion-prompt-director": "AI Video & Motion",
+    "opportunity-finder": "Career & Jobs",
     "referral": "Career & Outreach",
     "seo": "Web Development",
     "shorts-script-writer": "Video & Scriptwriting",

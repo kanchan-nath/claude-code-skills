@@ -2,7 +2,7 @@
   "repository": "https://github.com/kanchan-nath/claude-code-skills",
   "description": "Production AI Agent Skills for Claude Code, Antigravity, OpenHands, and Agentic Workflows.",
   "version": "1.0.0",
-  "total_skills": 15,
+  "total_skills": 16,
   "skills": [
     {
       "name": "cold-email",
@@ -73,6 +73,13 @@
       "triggers": "`make a video about X`, `write a Flow prompt`",
       "description": "Turns any product, idea or brief into a complete, production-ready prompt pack for AI video and motion-graphics generators (Google Flow / Veo, Runway, Kling, Luma, Sora, Pika), plus key-frame image prompts, a music prompt and edit notes, using the Cinetic cinematic motion-design method (one product-specific idea, a story device, a reusable Style Bible, beat-timed shots, copy discipline, hard bans on generic AI looks). Use this whenever the user wants a prompt, shot list, storyboard, script or treatment for a launch video, product demo, feature animation or loop, logo sting or reveal, kinetic typography, teaser, trailer, intro or promo clip, or says things like \"make a video about X\", \"write a Flow prompt\", \"animate this feature\", \"I need a launch clip\", \"storyboard this\", \"make this look premium, not AI\", or pastes a video prompt to critique or rewrite. Also use it for 9:16 / 1:1 social versions, looping hero animations, and for turning a code-based motion brief into prompts for a generative tool.",
       "path": "skills/motion-prompt-director/SKILL.md"
+    },
+    {
+      "name": "opportunity-finder",
+      "category": "Career & Jobs",
+      "triggers": "`/listings`, `/jobs`, `/opportunity-finder`",
+      "description": "Use when scanning Internshala, Indeed, Naukri, or Unstop tabs/listings to pick paid Frontend, Backend, or Full Stack internships/jobs (or Unstop hackathons) matched to Kanchan's live profile. Trigger on /opportunity-finder, \\\"find opportunities\\\", \\\"scan this tab\\\", or \\\"pick best opportunities\\\".",
+      "path": "skills/opportunity-finder/SKILL.md"
     },
     {
       "name": "referral",

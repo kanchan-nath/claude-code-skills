@@ -18,6 +18,7 @@ AVAILABLE_SKILLS=(
   "linkedin-orchestrator"
   "linkedin-post-image"
   "motion-prompt-director"
+  "opportunity-finder"
   "referral"
   "seo"
   "shorts-script-writer"
