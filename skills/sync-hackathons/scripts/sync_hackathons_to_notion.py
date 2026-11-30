@@ -9,6 +9,7 @@ structured properties + full rules/judging/idea page body blocks.
 import argparse
 import json
 import os
+import re
 import subprocess
 import sys
 import tempfile
@@ -177,13 +178,113 @@ def build_body_children(item: dict) -> list[dict]:
     return blocks
 
 
+def slugify(text: str) -> str:
+    return re.sub(r"[^A-Za-z0-9]+", "-", text.strip()).strip("-")[:60] or "hackathon"
+
+
+def extract_prop_text(prop: dict) -> str:
+    ptype = prop.get("type")
+    if ptype == "title":
+        return "".join(t.get("plain_text", "") for t in prop.get("title", []))
+    if ptype == "rich_text":
+        return "".join(t.get("plain_text", "") for t in prop.get("rich_text", []))
+    if ptype == "select":
+        return (prop.get("select") or {}).get("name", "")
+    if ptype == "status":
+        return (prop.get("status") or {}).get("name", "")
+    if ptype == "multi_select":
+        return ", ".join(x.get("name", "") for x in prop.get("multi_select", []))
+    if ptype == "date":
+        return (prop.get("date") or {}).get("start", "")
+    if ptype == "url":
+        return prop.get("url") or ""
+    return ""
+
+
+def export_briefs(db_id: str, export_dir: str, token: str):
+    os.makedirs(export_dir, exist_ok=True)
+    pages = []
+    has_more = True
+    cursor = None
+    while has_more:
+        body = {"page_size": 100}
+        if cursor:
+            body["start_cursor"] = cursor
+        resp = curl_json("POST", f"https://api.notion.com/v1/databases/{db_id}/query", token, payload=body)
+        pages.extend(resp.get("results", []))
+        has_more = resp.get("has_more", False)
+        cursor = resp.get("next_cursor")
+
+    index_lines = ["# Hackathons Brief Index (Exported from Notion)\n"]
+    exported = []
+    for p in pages:
+        props = p.get("properties", {})
+        title = extract_prop_text(props.get("Hackathon & Organizer", {}))
+        if not title:
+            continue
+        folder_name = slugify(title)
+        folder = os.path.join(export_dir, folder_name)
+        os.makedirs(folder, exist_ok=True)
+        brief_path = os.path.join(folder, "BRIEF.md")
+
+        deadline = extract_prop_text(props.get("Deadline", {}))
+        status = extract_prop_text(props.get("Status", {}))
+        cert = extract_prop_text(props.get("Certificate", {}))
+        entry = extract_prop_text(props.get("Entry", {}))
+        mode = extract_prop_text(props.get("Mode", {}))
+        team = extract_prop_text(props.get("Team / Solo", {}))
+        prize = extract_prop_text(props.get("Prize / Perks", {}))
+        track = extract_prop_text(props.get("Track / Theme", {}))
+        judging = extract_prop_text(props.get("Judging Criteria", {}))
+        rules = extract_prop_text(props.get("Rules Summary", {}))
+        stack = extract_prop_text(props.get("Tech Stack", {}))
+        gaps = extract_prop_text(props.get("Skills Not Learned", {}))
+        h_url = extract_prop_text(props.get("Hackathon URL", {}))
+        org_url = extract_prop_text(props.get("Organizer Website", {}))
+        notes = extract_prop_text(props.get("Notes", {}))
+
+        md = (
+            f"# {title}\n\n"
+            f"- **Notion Row:** {p.get('url', '')}\n"
+            f"- **Hackathon URL:** {h_url}\n"
+            f"- **Organizer Website:** {org_url or 'Not listed'}\n"
+            f"- **Status:** {status} | **Deadline:** {deadline}\n"
+            f"- **Mode:** {mode} | **Entry:** {entry} | **Team/Solo:** {team} | **Certificate:** {cert}\n"
+            f"- **Prize / Perks:** {prize}\n"
+            f"- **Track / Theme:** {track}\n"
+            f"- **Judging Criteria:** {judging}\n"
+            f"- **Hard Rules & Constraints:** {rules}\n"
+            f"- **Suggested Tech Stack:** {stack}\n"
+            f"- **Skills Not Learned:** {gaps or 'None'}\n"
+            f"- **Notes & Caveats:** {notes}\n"
+        )
+        with open(brief_path, "w", encoding="utf-8") as bf:
+            bf.write(md)
+
+        index_lines.append(f"- **{title}** (`{deadline}` | {entry} | Cert: {cert}) -> `{folder_name}/BRIEF.md`")
+        exported.append({"title": title, "brief_path": brief_path, "deadline": deadline})
+
+    with open(os.path.join(export_dir, "INDEX.md"), "w", encoding="utf-8") as idxf:
+        idxf.write("\n".join(index_lines) + "\n")
+
+    print(json.dumps({"export_dir": os.path.abspath(export_dir), "count": len(exported), "exported": exported}, indent=2))
+
+
 def main():
     parser = argparse.ArgumentParser(description="Sync audited hackathons into Notion Hackathons Tracker.")
-    parser.add_argument("--input", required=True, help="JSON file with list of hackathon entries")
+    parser.add_argument("--input", help="JSON file with list of hackathon entries")
+    parser.add_argument("--export-dir", help="Export Notion rows as BRIEF.md folders for Gemini Desktop Connected Folders")
     parser.add_argument("--database-id", default=DEFAULT_DB_ID, help="Target Notion database UUID")
     args = parser.parse_args()
 
     token = get_token()
+    if args.export_dir:
+        export_briefs(args.database_id, args.export_dir, token)
+    if not args.input:
+        if not args.export_dir:
+            parser.error("Provide --input and/or --export-dir")
+        return
+
     with open(args.input, "r", encoding="utf-8") as f:
         items = json.load(f)
     if isinstance(items, dict) and "items" in items:
