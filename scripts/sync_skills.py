@@ -21,6 +21,7 @@ CATEGORY_MAP = {
     "content-ideas": "Content & Media",
     "create-linkedin-post": "Social Publishing",
     "dsa": "Software Development",
+    "hackathon-winner": "Career & Jobs",
     "hashnode": "Technical Writing",
     "job": "Career & Jobs",
     "linkedin-humanizer": "Content & Review",
@@ -33,6 +34,7 @@ CATEGORY_MAP = {
     "seo": "Web Development",
     "shorts-script-writer": "Video & Scriptwriting",
     "sparke-codestyle": "Backend Architecture",
+    "sync-hackathons": "Career & Jobs",
     "sync-internships": "Career & Jobs",
     "update-claude-skills": "Repo & Skill Ops"
 }

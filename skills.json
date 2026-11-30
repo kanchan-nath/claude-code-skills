@@ -2,7 +2,7 @@
   "repository": "https://github.com/kanchan-nath/claude-code-skills",
   "description": "Production AI Agent Skills for Claude Code, Antigravity, OpenHands, and Agentic Workflows.",
   "version": "1.0.0",
-  "total_skills": 18,
+  "total_skills": 20,
   "skills": [
     {
       "name": "cold-email",
@@ -31,6 +31,13 @@
       "triggers": "`/LeetCode`, `/DSA`, `/dsa`",
       "description": "Guides Kanchan through solving a DSA/LeetCode problem himself, one micro-step at a time, instead of giving the full solution. Trigger whenever Kanchan pastes a LeetCode/DSA question, a problem link, or says \"/dsa\", \"give me steps for this problem\", \"help me solve this dsa question step by step\". Always use this skill for any DSA problem-solving request \u2014 never just dump the full code solution directly.",
       "path": "skills/dsa/SKILL.md"
+    },
+    {
+      "name": "hackathon-winner",
+      "category": "Career & Jobs",
+      "triggers": "`/AI`, `/hackathon-winner`, `win this hackathon\\`",
+      "description": "Use in Gemini Desktop (or any AI coding agent) when taking a hackathon from Kanchan's Notion Hackathons Tracker through winning ideation, rules verification, senior architecture review, full-stack/AI implementation, pre-submission audit, and YouTube explanation prep via a 5-member autonomous team. Trigger on /hackathon-winner or \\\"win this hackathon\\\".",
+      "path": "skills/hackathon-winner/SKILL.md"
     },
     {
       "name": "hashnode",
@@ -115,6 +122,13 @@
       "triggers": "`/ApiResponse`, `/folder`, `/Express`",
       "description": "Kanchan's Spark.E backend codestyle guide. Enforces exact patterns from the live codebase: ESM imports, asyncHandler wrapper, ApiError/ApiResponse classes, Zod safeParse validation, named exports, Mongoose + Prisma dual-DB conventions, BullMQ queue patterns, logger usage, and file/folder naming. Use this skill whenever writing or editing any Node.js/Express backend code for the Spark.E project \u2014 controllers, routes, middlewares, validators, services, models, workers, or queue files. Trigger on phrases like \"write a controller\", \"add a route\", \"new service\", \"follow my style\", \"/codestyle\", or any Spark.E backend code task.",
       "path": "skills/sparke-codestyle/SKILL.md"
+    },
+    {
+      "name": "sync-hackathons",
+      "category": "Career & Jobs",
+      "triggers": "`/certificates`, `/deadlines`, `/judging`",
+      "description": "Use when auditing Unstop, Naukri, WeMakeDevs, or Devfolio hackathon URLs from opportunity-finder results, verifying rules/certificates/deadlines/judging criteria, and syncing structured records into Kanchan's Notion Hackathons Tracker. Trigger on /sync-hackathons or \\\"sync hackathons to notion\\\".",
+      "path": "skills/sync-hackathons/SKILL.md"
     },
     {
       "name": "sync-internships",

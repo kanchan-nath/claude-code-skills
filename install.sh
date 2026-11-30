@@ -12,6 +12,7 @@ AVAILABLE_SKILLS=(
   "content-ideas"
   "create-linkedin-post"
   "dsa"
+  "hackathon-winner"
   "hashnode"
   "job"
   "linkedin-humanizer"
@@ -24,6 +25,7 @@ AVAILABLE_SKILLS=(
   "seo"
   "shorts-script-writer"
   "sparke-codestyle"
+  "sync-hackathons"
   "sync-internships"
   "update-claude-skills"
 )

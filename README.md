@@ -1,6 +1,6 @@
 # Claude Code & Agent Skills 🧠⚡
 
-[![Skills Count](https://img.shields.io/badge/Skills-18%20Available-blue.svg)](skills.json)
+[![Skills Count](https://img.shields.io/badge/Skills-20%20Available-blue.svg)](skills.json)
 [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
 [![Compatible](https://img.shields.io/badge/Compatible-Claude%20Code%20%7C%20Antigravity%20%7C%20Cursor%20%7C%20OpenHands-orange.svg)](#)
 [![Validation](https://github.com/kanchan-nath/claude-code-skills/actions/workflows/validate-skills.yml/badge.svg)](https://github.com/kanchan-nath/claude-code-skills/actions)
@@ -64,6 +64,7 @@ curl -fsSL https://raw.githubusercontent.com/kanchan-nath/claude-code-skills/mai
 | [`content-ideas`](skills/content-ideas/SKILL.md) | Content & Media | `/content-ideas`, `"pull content ideas"`, transcript `.txt` / text | Turns video transcripts (pasted text or uploaded `.txt` files) into trackable content-idea rows in Notion. |
 | [`create-linkedin-post`](skills/create-linkedin-post/SKILL.md) | Social Publishing | `"create a LinkedIn post"`, `"write a post for LinkedIn"` | End-to-end LinkedIn post workflow: humanized draft, AI vs human review, image/carousel generation, and scheduling. |
 | [`dsa`](skills/dsa/SKILL.md) | Software Development | `/dsa`, LeetCode links, `"help me solve this dsa"` | DSA & LeetCode micro-step coach that guides you through problem-solving step by step without spoiling the solution. |
+| [`hackathon-winner`](skills/hackathon-winner/SKILL.md) | Career & Jobs | `/hackathon-winner`, `"win this hackathon"` | 5-member autonomous hackathon team (Strategist, Architect, Builder, Judge Auditor, Video Educator) for Gemini Desktop. |
 | [`hashnode`](skills/hashnode/SKILL.md) | Technical Writing | `/hashnode`, `"write a blog on X"`, `"turn this code into a blog"` | Long-form technical blog posts for Hashnode optimized for search rankings, retention, and readability. |
 | [`job`](skills/job/SKILL.md) | Career & Jobs | `/job`, `"write outreach for this job"`, application questions | Recruiter outreach messages and tailored job application answers in down-to-earth, natural English. |
 | [`linkedin-humanizer`](skills/linkedin-humanizer/SKILL.md) | Content & Review | `"humanize"`, `"sounds like AI"`, `"remove AI slop"` | De-slops LinkedIn drafts against a 5-check detection panel and runs a strict editor review loop. |
@@ -76,6 +77,7 @@ curl -fsSL https://raw.githubusercontent.com/kanchan-nath/claude-code-skills/mai
 | [`seo`](skills/seo/SKILL.md) | Web Development | `/seo`, `"seo review"`, `"audit this file for seo"` | Technical SEO auditor for frontend files (Next.js, HTML) and full repository audits with prioritized fixes. |
 | [`shorts-script-writer`](skills/shorts-script-writer/SKILL.md) | Video & Scriptwriting | `"shorts script"`, `"reels script"`, `"under 60s"` | Transforms rough notes and bullet points into high-hook, natural spoken scripts for YouTube Shorts & Reels (<60s). |
 | [`sparke-codestyle`](skills/sparke-codestyle/SKILL.md) | Backend Architecture | `"sparke codestyle"`, backend code reviews | Backend codestyle and architectural standard enforcement (Express, Zod, BullMQ, Mongoose, Prisma). |
+| [`sync-hackathons`](skills/sync-hackathons/SKILL.md) | Career & Jobs | `/sync-hackathons`, `"sync hackathons to notion"` | Audits Unstop/hackathon URLs for rules, certificates, and judging criteria, then syncs rows into Notion Hackathons Tracker. |
 | [`sync-internships`](skills/sync-internships/SKILL.md) | Career & Jobs | `/sync-internships`, `"sync internships to notion"` | Audits live job URLs for missed unlearned skills, selects best 1-page PDFs, and uploads rows + PDFs into Notion. |
 | [`update-claude-skills`](skills/update-claude-skills/SKILL.md) | Repo & Skill Ops | `/update-claude-skills`, `"update skill"`, `"add skill to repo"` | Autonomous ingest and sync workflow for publishing updated or new skills to this repository and GitHub. |
 
