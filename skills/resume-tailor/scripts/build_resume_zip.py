@@ -145,8 +145,11 @@ def render_single_page_pdf(spec: dict, out_path: str) -> dict:
         def draw_text(x: float, y_pos: float, txt: str, size: float, style: str = "regular", rgb: tuple[float, float, float] = (0.07, 0.07, 0.07)):
             font_map = {"regular": "/F1", "bold": "/F2", "italic": "/F3"}
             font = font_map[style]
-            safe_bytes = pdf_escape(sanitize_winansi(txt).encode("cp1252", "replace"))
-            safe = safe_bytes.decode("latin-1")
+            if txt == "\u2022":
+                safe = "\\225"
+            else:
+                safe_bytes = pdf_escape(sanitize_winansi(txt).encode("cp1252", "replace"))
+                safe = safe_bytes.decode("latin-1")
             r, g, b = rgb
             ops.append(f"BT {r:.2f} {g:.2f} {b:.2f} rg {font} {size:.2f} Tf {x:.2f} {y_pos:.2f} Td ({safe}) Tj ET")
 
@@ -212,8 +215,8 @@ def render_single_page_pdf(spec: dict, out_path: str) -> dict:
                 wrapped = wrap_text(f"{prefix}{items}", content_w, cfg["body"])
                 for idx, line in enumerate(wrapped):
                     if idx == 0 and prefix and line.startswith(prefix):
-                        draw_text(margin_x, y, prefix, cfg["body"], style="bold")
-                        pw = text_width(prefix, cfg["body"], bold=True)
+                        draw_text(margin_x, y, prefix.rstrip(), cfg["body"], style="bold")
+                        pw = text_width(prefix, cfg["body"], bold=True) + 2.0
                         draw_text(margin_x + pw, y, line[len(prefix):], cfg["body"], style="regular")
                     else:
                         draw_text(margin_x, y, line, cfg["body"])
