@@ -1,6 +1,6 @@
 # Claude Code & Agent Skills 🧠⚡
 
-[![Skills Count](https://img.shields.io/badge/Skills-16%20Available-blue.svg)](skills.json)
+[![Skills Count](https://img.shields.io/badge/Skills-17%20Available-blue.svg)](skills.json)
 [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
 [![Compatible](https://img.shields.io/badge/Compatible-Claude%20Code%20%7C%20Antigravity%20%7C%20Cursor%20%7C%20OpenHands-orange.svg)](#)
 [![Validation](https://github.com/kanchan-nath/claude-code-skills/actions/workflows/validate-skills.yml/badge.svg)](https://github.com/kanchan-nath/claude-code-skills/actions)
@@ -21,6 +21,18 @@ and install the '<skill-name>' skill into my agent skills directory.
 ```
 
 The agent will read [`skills.json`](skills.json) or [`skills/<skill-name>/SKILL.md`](skills/) directly and install it into your local environment.
+
+### How Any Agent Selects & Executes a Skill From Just the Repo URL
+
+When you paste `https://github.com/kanchan-nath/claude-code-skills` into **Claude Code, ChatGPT, Gemini, or Antigravity** and name a command (like `/opportunity-finder` or `/resume-tailor`):
+1. The agent opens [`skills.json`](skills.json) (the machine-readable index) to match your command/task to the exact `path` (`skills/<skill-name>/SKILL.md`).
+2. It reads `skills/<skill-name>/SKILL.md` (and any helper scripts under `skills/<skill-name>/scripts/`).
+3. It executes that workflow directly (for example: `/opportunity-finder` → paste results into `/resume-tailor`).
+
+```text
+Repo: https://github.com/kanchan-nath/claude-code-skills
+Read `skills.json`, locate `<skill-name>`, load `skills/<skill-name>/SKILL.md` (and its `scripts/` if present), and run `/<skill-name>` on my input below.
+```
 
 ---
 
@@ -60,6 +72,7 @@ curl -fsSL https://raw.githubusercontent.com/kanchan-nath/claude-code-skills/mai
 | [`motion-prompt-director`](skills/motion-prompt-director/SKILL.md) | AI Video & Motion | `"write a Flow prompt"`, `"storyboard this"`, `"motion prompt"` | Production-ready prompt pack for AI video and motion graphics (Google Flow, Runway, Kling, Sora, Luma, Pika). |
 | [`opportunity-finder`](skills/opportunity-finder/SKILL.md) | Career & Jobs | `/opportunity-finder`, `"find opportunities"`, `"scan this tab"` | Dynamic opportunity scout for Internshala, Indeed, Naukri (paid Frontend/Backend/Full Stack roles), and Unstop (free online solo hackathons with certificates). |
 | [`referral`](skills/referral/SKILL.md) | Career & Outreach | `"referral"`, `"refer a friend"`, `"invite link"` | Click-worthy referral promotion packages: LinkedIn post + companion WhatsApp forward message. |
+| [`resume-tailor`](skills/resume-tailor/SKILL.md) | Career & Jobs | `/resume-tailor`, `"tailor my resume"`, `"opportunity-finder results"` | Visits pasted job URLs, aligns `know_about_me` into 1-page high-ATS PDFs, and bundles per-company folders into a `.zip`. |
 | [`seo`](skills/seo/SKILL.md) | Web Development | `/seo`, `"seo review"`, `"audit this file for seo"` | Technical SEO auditor for frontend files (Next.js, HTML) and full repository audits with prioritized fixes. |
 | [`shorts-script-writer`](skills/shorts-script-writer/SKILL.md) | Video & Scriptwriting | `"shorts script"`, `"reels script"`, `"under 60s"` | Transforms rough notes and bullet points into high-hook, natural spoken scripts for YouTube Shorts & Reels (<60s). |
 | [`sparke-codestyle`](skills/sparke-codestyle/SKILL.md) | Backend Architecture | `"sparke codestyle"`, backend code reviews | Backend codestyle and architectural standard enforcement (Express, Zod, BullMQ, Mongoose, Prisma). |

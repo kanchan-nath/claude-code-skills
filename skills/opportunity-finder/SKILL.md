@@ -64,12 +64,11 @@ Drop any Unstop event that violates these non-negotiable gates:
 
 Never pad results to reach a count. Return up to **5–8 vetted picks** ranked by: Trust > Skill Overlap > Compensation & Remote Fit > Recency & Low Applicants.
 
-Output three concise sections:
+Output two concise sections (do NOT include a filtered-out or rejected-list section):
 1. **Summary Table:**
    - Jobs/Internships: `| # | Role & Company | Platform | Mode | Stipend | Duration | Trust | Direct URL |`
    - Unstop: `| # | Hackathon & Organizer | Mode | Entry | Solo/Team | Certificate | Deadline | Direct URL |`
 2. **Selected Picks (Per-Item Details):** Direct URL, Company/Organizer Website (`Not listed` if absent), Stack Match (`Why it fits`), `Skills Not Learned` gap list, and Deadline/Caveats.
-3. **Filtered Out (1-Line Audit):** Dropped items from the tab with exact rejection reason.
 
 ### Contrastive Examples
 

@@ -29,6 +29,7 @@ CATEGORY_MAP = {
     "motion-prompt-director": "AI Video & Motion",
     "opportunity-finder": "Career & Jobs",
     "referral": "Career & Outreach",
+    "resume-tailor": "Career & Jobs",
     "seo": "Web Development",
     "shorts-script-writer": "Video & Scriptwriting",
     "sparke-codestyle": "Backend Architecture",

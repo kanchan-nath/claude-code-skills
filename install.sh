@@ -20,6 +20,7 @@ AVAILABLE_SKILLS=(
   "motion-prompt-director"
   "opportunity-finder"
   "referral"
+  "resume-tailor"
   "seo"
   "shorts-script-writer"
   "sparke-codestyle"

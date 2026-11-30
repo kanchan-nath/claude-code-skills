@@ -2,7 +2,7 @@
   "repository": "https://github.com/kanchan-nath/claude-code-skills",
   "description": "Production AI Agent Skills for Claude Code, Antigravity, OpenHands, and Agentic Workflows.",
   "version": "1.0.0",
-  "total_skills": 16,
+  "total_skills": 17,
   "skills": [
     {
       "name": "cold-email",
@@ -87,6 +87,13 @@
       "triggers": "`referral`, `refer a friend`",
       "description": "Generates click-worthy referral promotion content - a LinkedIn post (hook, story, hashtags, and a follow-me CTA) plus a matching WhatsApp forward message that links to that post. Use this any time the user wants to promote a referral link, invite code, referral program, waitlist link, or any link they want people to click and share. Trigger on words like \"referral\", \"refer a friend\", \"invite link\", \"referral code\", or \"write a post to promote this link\" - even if the user only pastes a bare link with no other context, still use this skill to build the full package around it.",
       "path": "skills/referral/SKILL.md"
+    },
+    {
+      "name": "resume-tailor",
+      "category": "Career & Jobs",
+      "triggers": "`/resume-tailor`, `tailor my resume\\`",
+      "description": "Use when tailoring Kanchan's 1-page high-ATS resume PDFs from opportunity-finder results or job URLs, scanning each listing URL against know_about_me and bundling per-company folders into a zip. Trigger on /resume-tailor, \\\"tailor my resume\\\", or pasting opportunity-finder picks.",
+      "path": "skills/resume-tailor/SKILL.md"
     },
     {
       "name": "seo",
