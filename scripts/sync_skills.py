@@ -17,6 +17,7 @@ INSTALL_SH = os.path.join(REPO_ROOT, "install.sh")
 README_MD = os.path.join(REPO_ROOT, "README.md")
 
 CATEGORY_MAP = {
+    "apply-qa": "Career & Jobs",
     "cold-email": "Outreach",
     "content-ideas": "Content & Media",
     "create-linkedin-post": "Social Publishing",

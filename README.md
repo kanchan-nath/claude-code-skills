@@ -1,6 +1,6 @@
 # Claude Code & Agent Skills 🧠⚡
 
-[![Skills Count](https://img.shields.io/badge/Skills-20%20Available-blue.svg)](skills.json)
+[![Skills Count](https://img.shields.io/badge/Skills-21%20Available-blue.svg)](skills.json)
 [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
 [![Compatible](https://img.shields.io/badge/Compatible-Claude%20Code%20%7C%20Antigravity%20%7C%20Cursor%20%7C%20OpenHands-orange.svg)](#)
 [![Validation](https://github.com/kanchan-nath/claude-code-skills/actions/workflows/validate-skills.yml/badge.svg)](https://github.com/kanchan-nath/claude-code-skills/actions)
@@ -60,6 +60,7 @@ curl -fsSL https://raw.githubusercontent.com/kanchan-nath/claude-code-skills/mai
 
 | Skill Name | Category | Primary Triggers & Commands | Description |
 |---|---|---|---|
+| [`apply-qa`](skills/apply-qa/SKILL.md) | Career & Jobs | `/apply-qa`, `"answer this application question"` | Answers job, internship, and hackathon form questions in a truthful, humanized first-person voice using `know_about_me` without fabricating missing skills. |
 | [`cold-email`](skills/cold-email/SKILL.md) | Outreach | `"cold email"`, `"outreach email"`, `"style this email"` | Builds visually styled HTML cold-outreach emails with vector branding, CTA buttons, and plain-text fallback. |
 | [`content-ideas`](skills/content-ideas/SKILL.md) | Content & Media | `/content-ideas`, `"pull content ideas"`, transcript `.txt` / text | Turns video transcripts (pasted text or uploaded `.txt` files) into trackable content-idea rows in Notion. |
 | [`create-linkedin-post`](skills/create-linkedin-post/SKILL.md) | Social Publishing | `"create a LinkedIn post"`, `"write a post for LinkedIn"` | End-to-end LinkedIn post workflow: humanized draft, AI vs human review, image/carousel generation, and scheduling. |

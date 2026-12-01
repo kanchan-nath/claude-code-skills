@@ -2,8 +2,15 @@
   "repository": "https://github.com/kanchan-nath/claude-code-skills",
   "description": "Production AI Agent Skills for Claude Code, Antigravity, OpenHands, and Agentic Workflows.",
   "version": "1.0.0",
-  "total_skills": 20,
+  "total_skills": 21,
   "skills": [
+    {
+      "name": "apply-qa",
+      "category": "Career & Jobs",
+      "triggers": "`/apply-qa`, `/internship`, `/hackathon`",
+      "description": "Use when Kanchan invokes /apply-qa, says \\\"answer this application question\\\", or pastes a job/internship/hackathon URL with form questions (one by one or in batch) needing truthful, humanized first-person answers from Kanchan's personal context.",
+      "path": "skills/apply-qa/SKILL.md"
+    },
     {
       "name": "cold-email",
       "category": "Outreach",

@@ -8,6 +8,7 @@ REPO_RAW_URL="https://raw.githubusercontent.com/kanchan-nath/claude-code-skills/
 REPO_GIT_URL="https://github.com/kanchan-nath/claude-code-skills.git"
 
 AVAILABLE_SKILLS=(
+  "apply-qa"
   "cold-email"
   "content-ideas"
   "create-linkedin-post"
