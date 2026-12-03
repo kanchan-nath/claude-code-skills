@@ -10,7 +10,10 @@ Calibrated from Kanchan's real Wispr Flow / Canto-2 spoken dictations (~119 WPM 
 - **Recording Setup (MacBook Only - OBS Split-Screen)**:
   - **Camera & Screen**: Recorded strictly on MacBook (MacBook built-in webcam + MacBook screen). No external camera, no second angle, no separate B-roll shoot.
   - **Shorts OBS Layout (2 Stacked Sections)**: One continuous vertical OBS canvas split into **Top Half = MacBook Screen** and **Bottom Half = Kanchan on MacBook Cam**. Both stay visible together; never write cues like "close laptop lid", "cut away from facecam", or "switch to second camera".
-  - **Visual Pacing Rule**: Drive 3-second visual changes inside the **Top Screen** (tab switch, terminal run, zoom in on code/button, highlight text, show output) while Kanchan reacts/points from the **Bottom Cam**.
+  - **Visual & Face Pacing Rule**: Drive 3-second visual changes inside the **Top Screen** AND give active **Face / Delivery directions** in the **Bottom Cam** so both halves hold attention:
+    - **Eye-Line Lock**: Lock eyes straight into the MacBook webcam lens on hooks, catches, punch lines, and CTAs; only glance down/up at the screen briefly while clicking, then snap eyes back to the lens.
+    - **Vocal & Energy Shifts**: Mark fast/urgent openings, 0.5-second dramatic pauses before a catch, and curiosity-lift inflection on questions.
+    - **Natural Desk Presence**: Lean slightly toward the webcam on key claims, use simple hand counts ("one file", "Part 2") near chest level so they stay in frame, and keep expressions reactive (surprise on "catch", confident smile on payoff).
 - **Audience**: Curious Indian students, freshers, developers, and indie builders watching on mobile or desktop. Speak directly to **you**, never `"guys"` or `"viewers"`.
 - **Reference Energy**: Ishan Sharma-style conversational clarity and curiosity-first pacing, anchored in Kanchan's honest, straight-to-the-point builder delivery.
 

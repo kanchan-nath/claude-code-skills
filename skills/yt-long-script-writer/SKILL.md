@@ -57,8 +57,9 @@ Turns a **Notion `Content Ideas` / `RAW CONTENT IDEA:` topic**, a **source YouTu
 
 Build numbered beats (~60-120s each) using **Calm-Burst Oscillation** and **Suspension Bridges**:
 
-1. **Every beat pairs three layers (MacBook-only OBS setup — single webcam + MacBook screen, no external camera)**:
+1. **Every beat pairs four layers (MacBook-only OBS setup — single webcam + MacBook screen, no external camera)**:
    - **`[SHOW ON LAPTOP]`**: Exact OBS scene (`[OBS: SCREEN + PiP]`, `[OBS: FULL MACBOOK CAM]`, `[ZOOM ON CODE / TERMINAL]`, `[SCREEN SPLIT]`) and exact screen element Kanchan points to.
+   - **`[FACE / DELIVERY]`**: Specific MacBook-webcam presence direction on every beat (eye-line lock to lens vs brief screen glance, calm-to-burst vocal energy shift, 0.5-1s strategic pause, slight lean-in, desk-level hand gestures).
    - **`[HOW IT WORKS]`**: Crisp note on what actually happens under the hood so Kanchan explains with real technical clarity.
    - **`[SAY]`**: Exact spoken Indian English lines (`"First of all..."`, `"For example..."`, `"That's why..."`, `"After that..."`), alternating calm walkthroughs with sharp punch lines.
 2. **Pattern Interrupt every 45-60 seconds**:
@@ -85,7 +86,7 @@ Build numbered beats (~60-120s each) using **Calm-Burst Oscillation** and **Susp
 
 When working from Notion (unless Kanchan says `"draft only"`):
 1. Check numbered child pages under `The Rover Kanchan:` (`3ee4ee2e-9d6c-8099-b128-e20f41c79e51`) without touching the 6 private pages, and pick the next sequence number (`21: ...`, `22: ...`).
-2. Create the child page under `The Rover Kanchan:` with **one single copy-ready `` ```txt `` fenced code block** containing the complete `[SHOW ON LAPTOP]`, `[HOW IT WORKS]`, and `[SAY]` script (matching pages `15` and `20→16`).
+2. Create the child page under `The Rover Kanchan:` with **one single copy-ready `` ```txt `` fenced code block** containing the complete `[SHOW ON LAPTOP]`, `[FACE / DELIVERY]`, `[HOW IT WORKS]`, and `[SAY]` script (matching pages `15` and `20→16`).
 3. Update the `Content Ideas` row's `Status` from `Pending` to `Script Made`.
 
 ---
