@@ -1,112 +1,90 @@
 ---
 name: shorts-script-writer
-description: Write or rewrite high-retention YouTube Shorts, Reels, and TikTok scripts under 60 seconds in Kanchan's natural Indian English laptop-demo voice. Scores hooks deterministically across 21 proven formulas, engineers 3-second visual pattern breaks and loop-back endings, and silently fixes grammar while preserving authentic spoken cadence. Trigger on /shorts-script-writer, "shorts script", "reels script", "under 60s", "rewrite this for shorts", or raw voice notes/topics meant for short-form video.
+description: Write or rewrite high-retention YouTube Shorts, Reels, and TikTok scripts under 60 seconds in Kanchan's natural Indian English laptop-demo voice. Automatically pulls pending topics from Notion (The Rover Kanchan / Content Ideas), inspects source YouTube links via yt-dlp for explanation + laptop showcase flow, splits big topics into synchronized multi-part Shorts when needed, scores hooks across 21 formulas, creates numbered Notion pages (21, 22...) with a copy-ready txt block, and marks status Script Made. Trigger on /shorts-script-writer, "shorts script", "reels script", "under 60s", "next shorts topic", or raw voice notes/topics meant for short-form video.
 ---
 
-# Shorts Script Writer (Kanchan Edition - Indian English + Laptop Demo)
+# Shorts Script Writer (Kanchan Edition - Indian English + Laptop Demo + Notion Sync)
 
-Turns either a **raw messy script / voice note** (even with grammar errors) OR a **fresh topic / laptop demo idea** into a scroll-stopping short-form script under 60 seconds that sounds unmistakably like Kanchan talking on camera.
+Turns either a **Notion `Content Ideas` / `RAW CONTENT IDEA:` topic**, a **source YouTube link**, or a **raw voice note** (even with grammar slips) into high-retention Shorts under 60 seconds that sound unmistakably like Kanchan on camera.
 
-Why this structure works: on Shorts, CTR does not matter; **Viewed vs Swiped Away** (target 75%+, never under 60%) and **Completion + Loop Rate** (70%+ triggers aggressive feed push) decide everything. Every line must pull the viewer to the next line, with a visual shift every ~3 seconds.
-
----
-
-## Step 1: Load Voice & Grounding Context
-
-1. Read `references/kanchan-voice.md` (Kanchan's real spoken DNA from live dictations) and `references/indian-english-voice.md` before writing.
-2. If the topic references Kanchan's own projects, background, or stats (`StudeQ`, `Nexus`, `ScanBeforeEat`, `Dorami`, `SpeakUp AI`, NIT Durgapur, Outlier AI), read `/Users/kanchannath/Coding/Now_Myself/context/full_profile.md` (or fetch `https://raw.githubusercontent.com/kanchan-nath/know_about_me/main/context/full_profile.md` if remote). Never fabricate facts, user counts, or results.
-3. Extract the 5 core inputs (from Kanchan's pasted draft or prompt):
-   - **One idea**: one crisp takeaway wins; cut secondary tangents.
-   - **Target viewer**: one specific student, developer, or AI learner ("you").
-   - **Real laptop proof / experience**: what Kanchan actually opened, built, tested, or noticed on his screen.
-   - **Viewer payoff**: concrete win (saves time, avoids a trap, learns a free workflow).
-   - **Single close**: either a clean **loop-back line** feeding into Line 1, or **one** comment/subscribe ask.
-
-If Kanchan's raw input has spelling or grammar slips, **fix grammar silently** while keeping his natural Indian English phrasing and thought order.
+On Shorts, CTR does not decide reach; **Viewed vs Swiped Away** (target 75%+, never under 60%) and **Completion + Loop Rate** (70%+ triggers aggressive feed push) decide everything.
 
 ---
 
-## Step 2: Score Hooks Deterministically (21 Formulas)
+## Step 1: Load Voice, Context & Topic Source
 
-Never guess the opening line. The first **1-3 seconds (8-16 words)** decide whether the viewer swipes away.
+1. Read `references/kanchan-voice.md`, `references/indian-english-voice.md`, and `references/youtube-teardown.md` before writing.
+2. If Kanchan asks to pick a topic from Notion (or says `"next shorts script"`, `"pull from content ideas"`):
+   - Query `Content Ideas` (`collection://4184ee2e-9d6c-81eb-ae84-000b94df91cd`) where `Status == "Pending"` (prioritize `Content Potential == "High"`), OR read `RAW CONTENT IDEA:` (`4094ee2e-9d6c-80de-9bae-ebb492e0c42d`).
+   - **Strictly off-limits**: NEVER open, read, or edit `Prompt:`, `Checklist of Video Editing:`, `Improvement:`, `Channel Analysis:`, `Raw Copy and delete:`, or `My scriptwriting tones:`.
+   - Follow the row's `Video` relation to `Content Idea Source Videos` (`collection://4184ee2e-9d6c-8175-a6ee-000bd58c089a`) to get the source `YouTube URL`.
+3. If a `YouTube URL` exists, run the fast `yt-dlp` + `youtube-transcript-api` teardown (plus `ffmpeg` keyframes when UI/screen actions matter) from `references/youtube-teardown.md` so you capture **both** how the creator explained it **and** what to show live on Kanchan's laptop.
+4. If the topic touches Kanchan's own builds (`StudeQ`, `Nexus`, `ScanBeforeEat`, `Dorami`, `SpeakUp AI`, NIT Durgapur, Outlier AI), read `/Users/kanchannath/Coding/Now_Myself/context/full_profile.md` (or fetch `https://raw.githubusercontent.com/kanchan-nath/know_about_me/main/context/full_profile.md`).
+5. Fix any grammar slips from raw notes **silently** while keeping Kanchan's authentic Indian English cadence.
 
-1. Draft **4-5 distinct hook candidates** using different formulas from `scripts/hooks.json` (read `scripts/hooks.json` or `references/hooks.md` if needed).
-   - Never open with "Hey guys", "Hello everyone", or "Today I'll show you".
-   - Make sure the hook works with zero context and pairs cleanly with a laptop screen visual.
-2. Save candidates to a temporary file or pass them to `hookscore.py` and run:
+---
+
+## Step 2: Single Short vs Synchronized Multi-Part Decision
+
+Before drafting, evaluate scope honestly:
+
+1. **Fits in 1 Short (<60s / 115-138 spoken words):**
+   - One core idea, one clear laptop demo, one payoff. Ship **1 standalone Short**.
+2. **Too Big for 60s (e.g., `"How to use Claude Code"`, multi-step setup + automation + live build):**
+   - Never cram 5 steps into 55 rushed seconds.
+   - Decide whether to split into **2-3 Synchronized Shorts** (Part 1, Part 2, ...) OR recommend **`yt-long-script-writer`** (if it needs a continuous 8-12 min deep walkthrough). State your reasoning in 1 line.
+   - **Synchronized Series Rules (Mandatory when splitting):**
+     - **Each part must stand alone** so cold feed viewers understand it in 2 seconds without watching earlier parts first.
+     - **Part 1**: Standalone scroll-stop hook -> delivers Laptop Win #1 -> ends with a sharp open-loop tease for Part 2 (*"That gets the agent running. In Part 2, I'll show you how to make it run automatically at 9am every day. Follow so you don't miss it."*).
+     - **Part 2+**: Opens with a crisp 1-line anchor to Part 1 (*"In Part 1 we built the skill on my laptop. Now watch how I run it on autopilot..."*) -> delivers Laptop Win #2 -> either bridges to Part 3 or closes the series cleanly.
+     - **Synced Numbering**: Name Notion pages cleanly in sequence (`21 (Part 1): ...`, `21 (Part 2): ...` or `21: ...`, `22: ...` matching Google Drive numbering).
+
+---
+
+## Step 3: Score Hooks Deterministically (21 Formulas)
+
+The first **1-3 seconds (8-16 words)** decide if the viewer swipes away.
+
+1. Draft **4-5 distinct hook candidates** per Short using different formulas from `scripts/hooks.json` (read `scripts/hooks.json` or `references/hooks.md`).
+   - Zero `"Hey guys"`, `"Hello everyone"`, or `"Today I'll show you"`.
+2. Run deterministic scoring:
    ```bash
    python3 scripts/hookscore.py /tmp/shorts_hooks.txt
    ```
-   *(Paths relative to this skill folder; resolve full skill path when running.)*
-3. Pick the top-scoring hook that also sounds natural spoken aloud by Kanchan (target `VERDICT >= 70` or fix the weakest property named by `hookscore.py`), and keep the runner-up hook as an alternate option.
-4. Write **first-frame `[ON SCREEN TEXT]`** (3-6 punchy words) that complements the spoken hook instead of repeating it word-for-word.
+   *(Resolve full path to this skill's `scripts/hookscore.py`.)*
+3. Pick the top-scoring hook (target `VERDICT >= 70`; fix weakest property if low) and keep the runner-up hook visible in your chat summary.
+4. Pair with **3-6 word First-Frame On-Screen Text** that complements the spoken line instead of repeating it word-for-word.
 
 ---
 
-## Step 3: Build the High-Retention Spine
+## Step 4: Build the Laptop-Showcase Script
 
-Pick the pacing target:
-- **Quick Tip / Punchy Demo (25-35s):** `65-85 spoken words`
-- **Default Story / Laptop Walkthrough (<60s):** `115-138 spoken words` (aim to finish at ~54-57s at ~2.4 words/sec so viewers don't swipe off at 0:59)
+Targets (spoken words only, ~2.3-2.5 words/sec):
+- **30s Cut:** `65-80 words`
+- **Default <60s Short:** `115-138 words` (finish at ~54-57s so viewers don't drop at 0:59)
 
-Pick the story shape:
-- **Pain to Laptop Fix**: Hook with frustration -> "Look at my screen" -> 1-2 step fix -> Result -> Loop/CTA.
-- **News / Shift to Action**: Hook with shift -> Honest uncertainty -> What Kanchan tested on laptop -> Takeaway.
-- **Myth to Proof**: Contrarian claim -> Show proof on laptop immediately -> Lesson.
-- **3-Step Mini-Tutorial**: Never more than 3 steps under 60 seconds.
+Include all three layers clearly inside each beat:
+- **`[SHOW ON LAPTOP]`**: Exact tab, terminal command, UI click, or live output Kanchan shows on his MacBook (plus visual change every ~3 seconds: `[FACECAM]`, `[LAPTOP SCREEN]`, `[ZOOM]`).
+- **`[HOW IT WORKS]`**: Crisp 1-line note explaining the real underlying mechanism so Kanchan demonstrates with authority.
+- **`[SAY]`**: Exact spoken Indian English sentences (short 6-14 word lines, bridge words like `"So"`, `"But"`, `"That's when"`, `"Now look"`, mid-Short pattern interrupt around 28-35s, and loop-back or single close CTA).
 
-### Retention Mechanics (Mandatory)
-- **Visual change every ~3 seconds**: Alternate `[FACECAM]`, `[LAPTOP SCREEN]`, `[ZOOM ON CODE / UI]`, and `[TEXT POPUP]`. A static 55-second talking head leaks retention.
-- **Bridge words between every beat**: Start transitions with `"So"`, `"But"`, `"Now watch"`, `"That's when"`, `"Because"`, `"And here's the catch"`.
-- **Mid-Short Pattern Interrupt (~25-35s)**: Drop one unexpected twist, zoom cut, or sharp 3-word punch line before viewers drift.
-- **Loop-Back or Single Close**: Either end with a bridge phrase that loops cleanly back into Hook Line 1 (for >100% average view duration), OR give one tight reason to comment/subscribe. Never stack 3 asks.
+### Anti-Slop & Honesty Gate
+- Zero em-dashes (`—`), curly quotes, or AI slop (`leverage`, `delve`, `seamless`, `game-changer`, `unlock`, `supercharge`).
+- Never speak URLs aloud (`"the link is in the description"` / `"pinned comment"`).
+- Never invent stats, revenues, or unverified claims.
 
 ---
 
-## Step 4: Anti-Slop & Spoken-Aloud Check
+## Step 5: Save to Notion & Update Status
 
-Before finalizing, verify every line:
-- Zero em-dashes (`—`), zero curly quotes, zero AI slop words (`leverage`, `delve`, `seamless`, `game-changer`, `unlock`, `supercharge`).
-- Every sentence reads cleanly in one breath (mostly 6-14 words).
-- Grammar is clean and natural Indian English (sounds like Kanchan talking to a friend/junior, Ishan Sharma-style curiosity + energy, zero fake American slang).
-- Spoken word count strictly fits target duration.
-- No invented stats, tool claims, or URLs spoken aloud (say `"the link is in the description"` or `"pinned comment"` instead).
+When working from Notion (unless Kanchan says `"draft only"`):
+1. Check numbered child pages under `The Rover Kanchan:` (`3ee4ee2e-9d6c-8099-b128-e20f41c79e51`) without touching the 6 private pages, and pick the next sequence number (`21: ...`, `22: ...`).
+2. Create the child page(s) under `The Rover Kanchan:` containing **one single copy-ready `` ```txt `` fenced code block** (matching pages `15` and `20→16`) with the complete `[SHOW ON LAPTOP]`, `[HOW IT WORKS]`, and `[SAY]` script inside.
+3. Update the `Content Ideas` row's `Status` from `Pending` to `Script Made`.
 
 ---
 
 ## Output Format
 
-Show:
-1. **Top Hook + Runner-Up** (with `hookscore.py` verdict & formula name) + **First-Frame On-Screen Text**.
-2. **Final Script** in clean beat blocks with `[CAMERA / LAPTOP]` cues and **Spoken** lines separated cleanly so Kanchan can read & record fast.
-3. **Word count & estimated runtime** (at ~145 WPM).
-
-```markdown
-### Hook Pick
-- **Winner (`XX` - Formula Name):** "..."
-- **Runner-up (`XX` - Formula Name):** "..."
-- **First-Frame Text (0-2s):** `...`
-
-### Shorts Script (~XX words | ~XX sec)
-
-**0-3s | Hook** `[FACECAM -> LAPTOP PEEK]`
-Spoken line...
-
-**3-12s | Problem / Context** `[LAPTOP SCREEN: ...]`
-Spoken line...
-
-**12-28s | Live Demo / Action** `[ZOOM ON SCREEN: ...]`
-Spoken line...
-
-**28-35s | Pattern Interrupt / Catch** `[CUT BACK TO FACECAM]`
-Spoken line...
-
-**35-52s | Payoff** `[LAPTOP RESULT]`
-Spoken line...
-
-**52-57s | Close / Loop** `[FACECAM]`
-Spoken line...
-```
-
-If Kanchan asks for **spoken-only** (no visual tags) or **extras** (40-char front-loaded title, 3-5 hashtags, description, pinned comment, 30s cut, or Hinglish version), follow `references/extras.md`.
-Wait for Kanchan's feedback: end with **"Ready to record, or want me to tweak any line?"**
+1. In chat: Show **Topic Picked + Single vs Multi-Part Decision**, **Hook Scores** (`Winner` + `Runner-up` from `hookscore.py`), **Source Video Showcase Takeaways** (if analyzed via `yt-dlp`), **Notion Page URL + Status Updated**, and the exact copy-ready `` ```txt `` block.
+2. End with: **"Ready to record, or want me to tweak any line?"**

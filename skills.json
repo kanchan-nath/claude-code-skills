@@ -217,7 +217,7 @@
       "name": "shorts-script-writer",
       "category": "Video & Scriptwriting",
       "triggers": "`/shorts-script-writer`, `shorts script`, `reels script`",
-      "description": "Write or rewrite high-retention YouTube Shorts, Reels, and TikTok scripts under 60 seconds in Kanchan's natural Indian English laptop-demo voice. Scores hooks deterministically across 21 proven formulas, engineers 3-second visual pattern breaks and loop-back endings, and silently fixes grammar while preserving authentic spoken cadence. Trigger on /shorts-script-writer, \"shorts script\", \"reels script\", \"under 60s\", \"rewrite this for shorts\", or raw voice notes/topics meant for short-form video.",
+      "description": "Write or rewrite high-retention YouTube Shorts, Reels, and TikTok scripts under 60 seconds in Kanchan's natural Indian English laptop-demo voice. Automatically pulls pending topics from Notion (The Rover Kanchan / Content Ideas), inspects source YouTube links via yt-dlp for explanation + laptop showcase flow, splits big topics into synchronized multi-part Shorts when needed, scores hooks across 21 formulas, creates numbered Notion pages (21, 22...) with a copy-ready txt block, and marks status Script Made. Trigger on /shorts-script-writer, \"shorts script\", \"reels script\", \"under 60s\", \"next shorts topic\", or raw voice notes/topics meant for short-form video.",
       "path": "skills/shorts-script-writer/SKILL.md",
       "directory": "skills/shorts-script-writer",
       "files": [
@@ -227,6 +227,7 @@
         "skills/shorts-script-writer/references/hooks.md",
         "skills/shorts-script-writer/references/indian-english-voice.md",
         "skills/shorts-script-writer/references/kanchan-voice.md",
+        "skills/shorts-script-writer/references/youtube-teardown.md",
         "skills/shorts-script-writer/scripts/hooks.json",
         "skills/shorts-script-writer/scripts/hookscore.py"
       ]
@@ -281,13 +282,14 @@
       "name": "yt-long-script-writer",
       "category": "Video & Scriptwriting",
       "triggers": "`/yt-long-script-writer`, `long video script`, `youtube script`",
-      "description": "Write retention-engineered long-form YouTube scripts (5-20+ minutes) in Kanchan's Indian English laptop-demo voice, inspired by Ishan Sharma's clarity and curiosity pacing. Scores 5 hook candidates across 21 formulas with hookscore.py, structures 0:00-0:30 Grab-Promise-Stakes and 0:30-0:45 Turn, embeds [LAPTOP SCREEN] / [PATTERN INTERRUPT] beats, open loops, dual CTAs, and runs retention_check.py QA. Trigger on /yt-long-script-writer, \"long video script\", \"youtube script\", \"long form script\", \"tutorial script\", \"laptop demo video\", or \"write my next youtube video\".",
+      "description": "Write retention-engineered long-form YouTube scripts (5-20+ minutes) in Kanchan's Indian English laptop-demo voice, inspired by Ishan Sharma's clarity and curiosity pacing. Automatically pulls pending topics from Notion (The Rover Kanchan / Content Ideas), inspects source YouTube links via yt-dlp for explanation + laptop showcase flow, scores 5 hooks across 21 formulas with hookscore.py, runs retention_check.py QA, saves numbered Notion pages (21, 22...) as a copy-ready txt block, and marks status Script Made. Trigger on /yt-long-script-writer, \"long video script\", \"youtube script\", \"long form script\", \"tutorial script\", \"laptop demo video\", or \"write my next youtube video\".",
       "path": "skills/yt-long-script-writer/SKILL.md",
       "directory": "skills/yt-long-script-writer",
       "files": [
         "skills/yt-long-script-writer/SKILL.md",
         "skills/yt-long-script-writer/references/kanchan-voice.md",
         "skills/yt-long-script-writer/references/retention-architecture.md",
+        "skills/yt-long-script-writer/references/youtube-teardown.md",
         "skills/yt-long-script-writer/scripts/hooks.json",
         "skills/yt-long-script-writer/scripts/hookscore.py",
         "skills/yt-long-script-writer/scripts/retention_check.py"
