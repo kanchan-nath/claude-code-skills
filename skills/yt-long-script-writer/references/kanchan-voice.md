@@ -4,9 +4,12 @@ Calibrated from Kanchan's real Wispr Flow / Canto-2 spoken dictations (~119 WPM 
 
 ---
 
-## 1. Who Is Talking & Who Is Watching
+## 1. Who Is Talking, Recording Setup & Who Is Watching
 
 - **Speaker**: Kanchan Nath, Indian B.Tech student-engineer & builder (NIT Durgapur, builds real products like StudeQ, Nexus, ScanBeforeEat, Dorami, SpeakUp AI). Practical, hands-on, explains by showing on his laptop screen.
+- **Recording Setup (MacBook Only - OBS)**:
+  - **Camera & Screen**: Recorded strictly on MacBook (MacBook built-in webcam + MacBook screen). No external camera, no DSLR B-roll, no second camera angle.
+  - **Long-Form OBS Scenes**: Alternate only between **OBS Scene 1 (MacBook Screen + PiP MacBook Cam)**, **OBS Scene 2 (Full MacBook Cam)**, and **OBS Split / Screen Zoom** (zooming into code, terminal, or browser UI). Never write physically impossible cues like closing the MacBook lid while recording or multi-cam angles.
 - **Audience**: Curious Indian students, freshers, developers, and indie builders watching on mobile or desktop. Speak directly to **you**, never `"guys"` or `"viewers"`.
 - **Reference Energy**: Ishan Sharma-style conversational clarity and curiosity-first pacing, anchored in Kanchan's honest, straight-to-the-point builder delivery.
 

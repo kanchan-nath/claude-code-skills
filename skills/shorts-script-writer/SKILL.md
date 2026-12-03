@@ -63,8 +63,9 @@ Targets (spoken words only, ~2.3-2.5 words/sec):
 - **30s Cut:** `65-80 words`
 - **Default <60s Short:** `115-138 words` (finish at ~54-57s so viewers don't drop at 0:59)
 
-Include all three layers clearly inside each beat:
-- **`[SHOW ON LAPTOP]`**: Exact tab, terminal command, UI click, or live output Kanchan shows on his MacBook (plus visual change every ~3 seconds: `[FACECAM]`, `[LAPTOP SCREEN]`, `[ZOOM]`).
+Include all three layers clearly inside each beat (calibrated for Kanchan's **OBS 2-Section Shorts Layout: Top Half = MacBook Screen, Bottom Half = MacBook Cam**):
+- **`[TOP SCREEN]`**: Exact tab, terminal command, UI click, zoom, or live output shown in the **upper OBS section** (drive a visual change every ~3 seconds inside the top screen — never write separate camera cuts or physically impossible laptop-lid cues).
+- **`[BOTTOM CAM]`**: Quick delivery/gesture cue when needed (e.g., look up at top screen, pause, lean in) — always recorded on the single MacBook webcam in the **lower OBS section**.
 - **`[HOW IT WORKS]`**: Crisp 1-line note explaining the real underlying mechanism so Kanchan demonstrates with authority.
 - **`[SAY]`**: Exact spoken Indian English sentences (short 6-14 word lines, bridge words like `"So"`, `"But"`, `"That's when"`, `"Now look"`, mid-Short pattern interrupt around 28-35s, and loop-back or single close CTA).
 
@@ -79,7 +80,7 @@ Include all three layers clearly inside each beat:
 
 When working from Notion (unless Kanchan says `"draft only"`):
 1. Check numbered child pages under `The Rover Kanchan:` (`3ee4ee2e-9d6c-8099-b128-e20f41c79e51`) without touching the 6 private pages, and pick the next sequence number (`21: ...`, `22: ...`).
-2. Create the child page(s) under `The Rover Kanchan:` containing **one single copy-ready `` ```txt `` fenced code block** (matching pages `15` and `20→16`) with the complete `[SHOW ON LAPTOP]`, `[HOW IT WORKS]`, and `[SAY]` script inside.
+2. Create the child page(s) under `The Rover Kanchan:` containing **one single copy-ready `` ```txt `` fenced code block** (matching pages `15` and `20→16`) with the complete `[TOP SCREEN]`, `[BOTTOM CAM]`, `[HOW IT WORKS]`, and `[SAY]` script inside.
 3. Update the `Content Ideas` row's `Status` from `Pending` to `Script Made`.
 
 ---

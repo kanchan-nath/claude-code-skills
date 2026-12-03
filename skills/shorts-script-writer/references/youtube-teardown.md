@@ -55,7 +55,8 @@ Map two tracks from the source video before writing Kanchan's script:
 2. **Laptop Showcase & Working Map**:
    - Exact tools, tabs, files, commands, or UI screens to show on Kanchan's MacBook
    - How each step actually works under the hood (no hand-waving)
-   - Exact moments to switch between `[FACECAM]` and `[LAPTOP SCREEN]`
+   - For Shorts: 2-section OBS vertical layout (`[TOP SCREEN]` = MacBook screen, `[BOTTOM CAM]` = MacBook camera — both stay live together, no separate camera cuts)
+   - For Long-form: MacBook-only OBS scenes (`[OBS: SCREEN + PiP]`, `[OBS: FULL MACBOOK CAM]`, `[ZOOM ON SCREEN]`)
 
 ---
 

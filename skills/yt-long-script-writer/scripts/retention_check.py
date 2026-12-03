@@ -59,7 +59,7 @@ def main():
     word_count = len(spoken_words)
     est_minutes = word_count / 145.0
 
-    cues = len(re.findall(r"\[(LAPTOP|FACECAM|ZOOM|ON SCREEN|PATTERN INTERRUPT|B-ROLL|FORWARD HOOK|MID-CTA)", raw, re.I))
+    cues = len(re.findall(r"\[(LAPTOP|FACECAM|ZOOM|ON SCREEN|PATTERN INTERRUPT|B-ROLL|FORWARD HOOK|MID-CTA|OBS|TOP SCREEN|BOTTOM CAM|SHOW ON LAPTOP)", raw, re.I))
     interrupts = len(re.findall(r"\[PATTERN INTERRUPT", raw, re.I))
     em_dashes = raw.count("—")
 

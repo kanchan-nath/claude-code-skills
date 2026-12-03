@@ -35,11 +35,11 @@ Choose one pattern per video based on format:
 
 ## 4. Pattern Interrupt Menu (Every 45-60 Seconds)
 
-Static screen recordings put viewers to sleep. Rotate cues in `[CAMERA / LAPTOP SCREEN]`:
-- **Mode Switch**: Full-screen facecam <-> laptop screen-share with PiP cam.
+Static screen recordings put viewers to sleep. Rotate cues in `[CAMERA / LAPTOP SCREEN]` using only Kanchan's **MacBook camera + MacBook screen in OBS** (no second camera):
+- **OBS Scene Switch**: `[OBS: FULL MACBOOK CAM]` <-> `[OBS: SCREEN + PiP]`.
 - **Code / UI Zoom**: Punch in 150% on the exact terminal line, error message, or button.
-- **Real Artifact / Receipt**: Flash GitHub repo, live dashboard, benchmarks, or real logs.
-- **Comparison Split**: Before vs After, Option A vs Option B side-by-side.
+- **Real Artifact / Receipt**: Flash GitHub repo, live dashboard, benchmarks, or real logs on screen.
+- **Comparison Split**: Before vs After, Option A vs Option B side-by-side on MacBook screen.
 - **Text Callout**: 2-5 word on-screen summary of the rule just stated.
 - **Micro-Pivot**: Ask a sharp 1-line question before transitioning (`"Sounds clean, right? Wait till you see the latency."`).
 

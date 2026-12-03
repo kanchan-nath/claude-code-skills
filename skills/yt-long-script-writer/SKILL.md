@@ -57,8 +57,8 @@ Turns a **Notion `Content Ideas` / `RAW CONTENT IDEA:` topic**, a **source YouTu
 
 Build numbered beats (~60-120s each) using **Calm-Burst Oscillation** and **Suspension Bridges**:
 
-1. **Every beat pairs three layers**:
-   - **`[SHOW ON LAPTOP]`**: Exact camera mode (`[FACECAM]`, `[LAPTOP SCREEN + PiP]`, `[ZOOM ON CODE / TERMINAL]`, `[SPLIT]`) and exact screen element Kanchan points to.
+1. **Every beat pairs three layers (MacBook-only OBS setup — single webcam + MacBook screen, no external camera)**:
+   - **`[SHOW ON LAPTOP]`**: Exact OBS scene (`[OBS: SCREEN + PiP]`, `[OBS: FULL MACBOOK CAM]`, `[ZOOM ON CODE / TERMINAL]`, `[SCREEN SPLIT]`) and exact screen element Kanchan points to.
    - **`[HOW IT WORKS]`**: Crisp note on what actually happens under the hood so Kanchan explains with real technical clarity.
    - **`[SAY]`**: Exact spoken Indian English lines (`"First of all..."`, `"For example..."`, `"That's why..."`, `"After that..."`), alternating calm walkthroughs with sharp punch lines.
 2. **Pattern Interrupt every 45-60 seconds**:
