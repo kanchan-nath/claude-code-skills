@@ -7,156 +7,291 @@
     {
       "name": "apply-qa",
       "category": "Career & Jobs",
-      "triggers": "`/apply-qa`, `/internship`, `/hackathon`",
+      "triggers": "`/apply-qa`, `answer this application question\\`",
       "description": "Use when Kanchan invokes /apply-qa, says \\\"answer this application question\\\", or pastes a job/internship/hackathon URL with form questions (one by one or in batch) needing truthful, humanized first-person answers from Kanchan's personal context.",
-      "path": "skills/apply-qa/SKILL.md"
+      "path": "skills/apply-qa/SKILL.md",
+      "directory": "skills/apply-qa",
+      "files": [
+        "skills/apply-qa/SKILL.md"
+      ]
     },
     {
       "name": "cold-email",
       "category": "Outreach",
-      "triggers": "`/recruiter`, `/investors`, `/recruiters`",
+      "triggers": "`cold email,`, `outreach email,`",
       "description": "Build a visually styled HTML cold-outreach email (feedback requests, intros, investor/recruiter outreach) with a small vector logo mark, an accent color, light icon use, and a clickable CTA button \u2014 not a plain-text paragraph email. Use this whenever the user asks to draft, write, or style a \"cold email,\" \"outreach email,\" \"feedback request email,\" or asks to make an email \"more visual,\" with \"icons,\" \"vector images,\" or \"look nicer,\" especially for StudeQ outreach to founders/investors/recruiters. Produces both an HTML version (for Gmail draft creation) and a plain-text fallback.",
-      "path": "skills/cold-email/SKILL.md"
+      "path": "skills/cold-email/SKILL.md",
+      "directory": "skills/cold-email",
+      "files": [
+        "skills/cold-email/SKILL.md"
+      ]
     },
     {
       "name": "content-ideas",
       "category": "Content & Media",
-      "triggers": "`/content-ideas`, `/upload`, `/Medium`",
+      "triggers": "`/content-ideas`, `/4184ee2e-9d6c-81eb-ae84-000b94df91cd`, `s Notion `",
       "description": "Turn a video transcript (pasted text or an uploaded .txt file \u2014 with or without timestamps, no YouTube URL required) into individual, trackable content-idea rows inside Kanchan's Notion \"Content Ideas\" database, instead of one row holding the whole transcript. Trigger this skill whenever Kanchan pastes or uploads a transcript and asks to log it, pull content ideas from it, add it to his content ideas database, or invokes \"/content-ideas\". Also trigger if he sends a YouTube link alone (then ask him to paste/upload the transcript, since no transcript tool is assumed connected). Covers: splitting the transcript into distinct, usable content chunks and writing each as its own database row with title, source video, YouTube URL (if known), timestamp (if present in the transcript), date added, status (Pending / Done / Already Made Video), a Content Potential rating (High/Medium/Low), category, summary, and why it could work. Target database: \"Content Ideas\" inside Kanchan's \"The Rover Kanchan\" Notion page (collection://4184ee2e-9d6c-81eb-ae84-000b94df91cd).",
-      "path": "skills/content-ideas/SKILL.md"
+      "path": "skills/content-ideas/SKILL.md",
+      "directory": "skills/content-ideas",
+      "files": [
+        "skills/content-ideas/SKILL.md"
+      ]
     },
     {
       "name": "create-linkedin-post",
       "category": "Social Publishing",
-      "triggers": "`/carousel`, `create a LinkedIn post`, `write a post for LinkedIn`",
+      "triggers": "`create a LinkedIn post`, `write a post for LinkedIn`",
       "description": "End-to-end LinkedIn post creation: takes a raw topic, writes a humanized post that passes AI-detection review, generates an image/carousel prompt in parallel, waits for user-supplied image, then schedules the post with media via LinkedIn API. Combines the Humanizer writing skill, the Image Prompting skill, and the LinkedIn Orchestrator publishing skill into one unified workflow. Use when the user says 'create a LinkedIn post', 'write a post for LinkedIn', 'LinkedIn post about...', or any variant of writing + publishing a LinkedIn post.",
-      "path": "skills/create-linkedin-post/SKILL.md"
+      "path": "skills/create-linkedin-post/SKILL.md",
+      "directory": "skills/create-linkedin-post",
+      "files": [
+        "skills/create-linkedin-post/SKILL.md",
+        "skills/create-linkedin-post/assets/template.html",
+        "skills/create-linkedin-post/references/reviewer_rubric.md",
+        "skills/create-linkedin-post/references/style-presets.md",
+        "skills/create-linkedin-post/references/vaibhav_posts_ai_vs_human.md",
+        "skills/create-linkedin-post/references/voice_analysis.md",
+        "skills/create-linkedin-post/scripts/humanizer_lint.py",
+        "skills/create-linkedin-post/scripts/package.json",
+        "skills/create-linkedin-post/scripts/render.js"
+      ]
     },
     {
       "name": "dsa",
       "category": "Software Development",
-      "triggers": "`/LeetCode`, `/DSA`, `/dsa`",
+      "triggers": "`/dsa`, `give me steps for this problem`",
       "description": "Guides Kanchan through solving a DSA/LeetCode problem himself, one micro-step at a time, instead of giving the full solution. Trigger whenever Kanchan pastes a LeetCode/DSA question, a problem link, or says \"/dsa\", \"give me steps for this problem\", \"help me solve this dsa question step by step\". Always use this skill for any DSA problem-solving request \u2014 never just dump the full code solution directly.",
-      "path": "skills/dsa/SKILL.md"
+      "path": "skills/dsa/SKILL.md",
+      "directory": "skills/dsa",
+      "files": [
+        "skills/dsa/SKILL.md"
+      ]
     },
     {
       "name": "hackathon-winner",
       "category": "Career & Jobs",
-      "triggers": "`/AI`, `/hackathon-winner`, `win this hackathon\\`",
+      "triggers": "`/hackathon-winner`, `win this hackathon\\`",
       "description": "Use in Gemini Desktop (or any AI coding agent) when taking a hackathon from Kanchan's Notion Hackathons Tracker through winning ideation, rules verification, senior architecture review, full-stack/AI implementation, pre-submission audit, and YouTube explanation prep via a 5-member autonomous team. Trigger on /hackathon-winner or \\\"win this hackathon\\\".",
-      "path": "skills/hackathon-winner/SKILL.md"
+      "path": "skills/hackathon-winner/SKILL.md",
+      "directory": "skills/hackathon-winner",
+      "files": [
+        "skills/hackathon-winner/SKILL.md"
+      ]
     },
     {
       "name": "hashnode",
       "category": "Technical Writing",
-      "triggers": "`/hashnode`, `/SEO`, `write a blog on X`",
+      "triggers": "`/hashnode`, `write a blog on X`, `turn this code into a blog`",
       "description": "Write long form technical blog posts for Hashnode that rank on Google and actually get read start to finish. Use this whenever the user asks for a blog post, technical article, Hashnode post, or says things like \"write a blog on X\", \"turn this code into a blog\", \"make a technical article about Y\", \"/hashnode\", or shares a topic, a code file, or a markdown draft and expects a publish ready blog post back. Also trigger when the user pastes raw code or a README and asks to explain it as a post, or asks to improve/SEO audit an existing Hashnode draft. Input can be a topic alone, a code snippet, or a full markdown file. Output is always a complete markdown blog post, ready to paste into Hashnode.",
-      "path": "skills/hashnode/SKILL.md"
+      "path": "skills/hashnode/SKILL.md",
+      "directory": "skills/hashnode",
+      "files": [
+        "skills/hashnode/SKILL.md"
+      ]
     },
     {
       "name": "job",
       "category": "Career & Jobs",
-      "triggers": "`/hiring`, `/JD`, `/job`",
+      "triggers": "`/job`, `why this role`, `why should we hire you`",
       "description": "Write outreach messages to recruiters/hiring managers when Kanchan is applying for a job, and answer job application questions, using Kanchan's resume and the job details he provides. Style is simple, respectful, down-to-earth English, no fancy words, no AI-sounding phrases, no exaggeration. Trigger whenever Kanchan shares a job posting/JD along with his resume and asks to write a message to a recruiter, an outreach note for a job, a LinkedIn message about a job opening, a cold email applying for a position, or gives application form questions (like \"why this role\", \"why should we hire you\", \"tell us about yourself\") that need answers. Also trigger on phrases like \"write outreach for this job\", \"message this recruiter\", \"help me apply for X position\", \"/job\", or when Kanchan gives job details + resume + platform (LinkedIn/email/application questions) and expects a ready-to-send message or answer back.",
-      "path": "skills/job/SKILL.md"
+      "path": "skills/job/SKILL.md",
+      "directory": "skills/job",
+      "files": [
+        "skills/job/SKILL.md"
+      ]
     },
     {
       "name": "linkedin-humanizer",
       "category": "Content & Review",
       "triggers": "`boss`, `sounds like AI`",
       "description": "Writes LinkedIn posts that read as human-written, not AI-written, on any topic the user gives, then runs a strict second \"boss\" reviewer pass (AI-vs-human verdict, hook check, LinkedIn mechanics) and rewrites until it passes. Use this whenever the user asks to write, draft, rewrite, polish, humanize, or check a LinkedIn post, caption, or build-in-public update, or says a post \"sounds like AI\", even if they never say \"humanizer\".",
-      "path": "skills/linkedin-humanizer/SKILL.md"
+      "path": "skills/linkedin-humanizer/SKILL.md",
+      "directory": "skills/linkedin-humanizer",
+      "files": [
+        "skills/linkedin-humanizer/SKILL.md",
+        "skills/linkedin-humanizer/references/reviewer_rubric.md",
+        "skills/linkedin-humanizer/references/vaibhav_posts_ai_vs_human.md",
+        "skills/linkedin-humanizer/references/voice_analysis.md",
+        "skills/linkedin-humanizer/scripts/humanizer_lint.py"
+      ]
     },
     {
       "name": "linkedin-orchestrator",
       "category": "Social Publishing",
       "triggers": "`\"linkedin-orchestrator\"`",
       "description": "End-to-end LinkedIn AI Orchestrator: converts raw ideas or transcripts into humanized, algorithm-optimized LinkedIn posts, audits against AI slop, previews for user review, and publishes directly to personal LinkedIn profiles with media attachments.",
-      "path": "skills/linkedin-orchestrator/SKILL.md"
+      "path": "skills/linkedin-orchestrator/SKILL.md",
+      "directory": "skills/linkedin-orchestrator",
+      "files": [
+        "skills/linkedin-orchestrator/SKILL.md",
+        "skills/linkedin-orchestrator/scripts/find-skill.py",
+        "skills/linkedin-orchestrator/scripts/humanizer_scorer.py",
+        "skills/linkedin-orchestrator/scripts/linkedin_oauth.py",
+        "skills/linkedin-orchestrator/scripts/post_linkedin.py",
+        "skills/linkedin-orchestrator/scripts/post_linter.py"
+      ]
     },
     {
       "name": "linkedin-post-image",
       "category": "Media Design",
       "triggers": "`\"linkedin-post-image\"`",
       "description": "Designs and exports LinkedIn post images (single-image posts, quote cards, stat cards, and multi-slide carousels) as 1080x1350 or 1080x1080 PNGs, plus an optional PDF for document-style carousels. Use when the user asks for a LinkedIn post image, carousel, quote card, cheat sheet, or any visual to attach to a LinkedIn post.",
-      "path": "skills/linkedin-post-image/SKILL.md"
+      "path": "skills/linkedin-post-image/SKILL.md",
+      "directory": "skills/linkedin-post-image",
+      "files": [
+        "skills/linkedin-post-image/SKILL.md",
+        "skills/linkedin-post-image/assets/template.html",
+        "skills/linkedin-post-image/references/style-presets.md",
+        "skills/linkedin-post-image/scripts/package.json",
+        "skills/linkedin-post-image/scripts/render.js"
+      ]
     },
     {
       "name": "motion-prompt-director",
       "category": "AI Video & Motion",
       "triggers": "`make a video about X`, `write a Flow prompt`",
       "description": "Turns any product, idea or brief into a complete, production-ready prompt pack for AI video and motion-graphics generators (Google Flow / Veo, Runway, Kling, Luma, Sora, Pika), plus key-frame image prompts, a music prompt and edit notes, using the Cinetic cinematic motion-design method (one product-specific idea, a story device, a reusable Style Bible, beat-timed shots, copy discipline, hard bans on generic AI looks). Use this whenever the user wants a prompt, shot list, storyboard, script or treatment for a launch video, product demo, feature animation or loop, logo sting or reveal, kinetic typography, teaser, trailer, intro or promo clip, or says things like \"make a video about X\", \"write a Flow prompt\", \"animate this feature\", \"I need a launch clip\", \"storyboard this\", \"make this look premium, not AI\", or pastes a video prompt to critique or rewrite. Also use it for 9:16 / 1:1 social versions, looping hero animations, and for turning a code-based motion brief into prompts for a generative tool.",
-      "path": "skills/motion-prompt-director/SKILL.md"
+      "path": "skills/motion-prompt-director/SKILL.md",
+      "directory": "skills/motion-prompt-director",
+      "files": [
+        "skills/motion-prompt-director/LICENSE-NOTICE.md",
+        "skills/motion-prompt-director/SKILL.md",
+        "skills/motion-prompt-director/assets/techniques.json",
+        "skills/motion-prompt-director/references/concept-and-copy.md",
+        "skills/motion-prompt-director/references/formats.md",
+        "skills/motion-prompt-director/references/look-and-personality.md",
+        "skills/motion-prompt-director/references/motion-camera-sound.md",
+        "skills/motion-prompt-director/references/prompt-templates.md",
+        "skills/motion-prompt-director/references/review-checklist.md",
+        "skills/motion-prompt-director/references/technique-catalog.md",
+        "skills/motion-prompt-director/scripts/pick_techniques.py"
+      ]
     },
     {
       "name": "opportunity-finder",
       "category": "Career & Jobs",
-      "triggers": "`/listings`, `/jobs`, `/opportunity-finder`",
+      "triggers": "`/opportunity-finder`, `find opportunities\\`, `scan this tab\\`",
       "description": "Use when scanning Internshala, Indeed, Naukri, or Unstop tabs/listings to pick paid Frontend, Backend, or Full Stack internships/jobs (or Unstop hackathons) matched to Kanchan's live profile. Trigger on /opportunity-finder, \\\"find opportunities\\\", \\\"scan this tab\\\", or \\\"pick best opportunities\\\".",
-      "path": "skills/opportunity-finder/SKILL.md"
+      "path": "skills/opportunity-finder/SKILL.md",
+      "directory": "skills/opportunity-finder",
+      "files": [
+        "skills/opportunity-finder/SKILL.md"
+      ]
     },
     {
       "name": "referral",
       "category": "Career & Outreach",
       "triggers": "`referral`, `refer a friend`",
       "description": "Generates click-worthy referral promotion content - a LinkedIn post (hook, story, hashtags, and a follow-me CTA) plus a matching WhatsApp forward message that links to that post. Use this any time the user wants to promote a referral link, invite code, referral program, waitlist link, or any link they want people to click and share. Trigger on words like \"referral\", \"refer a friend\", \"invite link\", \"referral code\", or \"write a post to promote this link\" - even if the user only pastes a bare link with no other context, still use this skill to build the full package around it.",
-      "path": "skills/referral/SKILL.md"
+      "path": "skills/referral/SKILL.md",
+      "directory": "skills/referral",
+      "files": [
+        "skills/referral/SKILL.md"
+      ]
     },
     {
       "name": "resume-tailor",
       "category": "Career & Jobs",
       "triggers": "`/resume-tailor`, `tailor my resume\\`",
       "description": "Use when tailoring Kanchan's 1-page high-ATS resume PDFs from opportunity-finder results or job URLs, scanning each listing URL against know_about_me and bundling per-company folders into a zip. Trigger on /resume-tailor, \\\"tailor my resume\\\", or pasting opportunity-finder picks.",
-      "path": "skills/resume-tailor/SKILL.md"
+      "path": "skills/resume-tailor/SKILL.md",
+      "directory": "skills/resume-tailor",
+      "files": [
+        "skills/resume-tailor/SKILL.md",
+        "skills/resume-tailor/scripts/build_resume_zip.py"
+      ]
     },
     {
       "name": "seo",
       "category": "Web Development",
       "triggers": "`/seo`, `seo review`, `audit this file for seo`",
       "description": "Elite Technical SEO Auditor powered by a comprehensive SEO knowledge base. Triggers on /seo, \"seo review\", \"audit this file for seo\", \"check seo\", \"seo score\", \"improve seo\", or any request to review, audit, or fix SEO in a frontend file or codebase. Use this skill whenever a user shares code files and wants SEO analysis \u2014 even if they say things like \"is this page good?\", \"check my layout file\", \"review my Next.js page\", \"optimize for search engines\", or \"what's wrong with my meta tags\". Two modes: (1) individual file review \u2014 user sends one file at a time, returns per-file score + fixes; (2) full codebase audit \u2014 user sends entire frontend, returns executive summary, prioritized issues, roadmap. Always trigger this skill before doing any SEO-related analysis.",
-      "path": "skills/seo/SKILL.md"
+      "path": "skills/seo/SKILL.md",
+      "directory": "skills/seo",
+      "files": [
+        "skills/seo/SKILL.md",
+        "skills/seo/references/SEO.md"
+      ]
     },
     {
       "name": "shorts-script-writer",
       "category": "Video & Scriptwriting",
-      "triggers": "`/shorts-script-writer`, `/topics`, `shorts script`",
+      "triggers": "`/shorts-script-writer`, `shorts script`, `reels script`",
       "description": "Write or rewrite high-retention YouTube Shorts, Reels, and TikTok scripts under 60 seconds in Kanchan's natural Indian English laptop-demo voice. Scores hooks deterministically across 21 proven formulas, engineers 3-second visual pattern breaks and loop-back endings, and silently fixes grammar while preserving authentic spoken cadence. Trigger on /shorts-script-writer, \"shorts script\", \"reels script\", \"under 60s\", \"rewrite this for shorts\", or raw voice notes/topics meant for short-form video.",
-      "path": "skills/shorts-script-writer/SKILL.md"
+      "path": "skills/shorts-script-writer/SKILL.md",
+      "directory": "skills/shorts-script-writer",
+      "files": [
+        "skills/shorts-script-writer/SKILL.md",
+        "skills/shorts-script-writer/references/examples.md",
+        "skills/shorts-script-writer/references/extras.md",
+        "skills/shorts-script-writer/references/hooks.md",
+        "skills/shorts-script-writer/references/indian-english-voice.md",
+        "skills/shorts-script-writer/references/kanchan-voice.md",
+        "skills/shorts-script-writer/scripts/hooks.json",
+        "skills/shorts-script-writer/scripts/hookscore.py"
+      ]
     },
     {
       "name": "sparke-codestyle",
       "category": "Backend Architecture",
-      "triggers": "`/ApiResponse`, `/folder`, `/Express`",
+      "triggers": "`/codestyle`, `write a controller`, `add a route`",
       "description": "Kanchan's Spark.E backend codestyle guide. Enforces exact patterns from the live codebase: ESM imports, asyncHandler wrapper, ApiError/ApiResponse classes, Zod safeParse validation, named exports, Mongoose + Prisma dual-DB conventions, BullMQ queue patterns, logger usage, and file/folder naming. Use this skill whenever writing or editing any Node.js/Express backend code for the Spark.E project \u2014 controllers, routes, middlewares, validators, services, models, workers, or queue files. Trigger on phrases like \"write a controller\", \"add a route\", \"new service\", \"follow my style\", \"/codestyle\", or any Spark.E backend code task.",
-      "path": "skills/sparke-codestyle/SKILL.md"
+      "path": "skills/sparke-codestyle/SKILL.md",
+      "directory": "skills/sparke-codestyle",
+      "files": [
+        "skills/sparke-codestyle/SKILL.md"
+      ]
     },
     {
       "name": "sync-hackathons",
       "category": "Career & Jobs",
-      "triggers": "`/certificates`, `/deadlines`, `/judging`",
+      "triggers": "`/sync-hackathons`, `sync hackathons to notion\\`",
       "description": "Use when auditing Unstop, Naukri, WeMakeDevs, or Devfolio hackathon URLs from opportunity-finder results, verifying rules/certificates/deadlines/judging criteria, and syncing structured records into Kanchan's Notion Hackathons Tracker. Trigger on /sync-hackathons or \\\"sync hackathons to notion\\\".",
-      "path": "skills/sync-hackathons/SKILL.md"
+      "path": "skills/sync-hackathons/SKILL.md",
+      "directory": "skills/sync-hackathons",
+      "files": [
+        "skills/sync-hackathons/SKILL.md",
+        "skills/sync-hackathons/scripts/sync_hackathons_to_notion.py"
+      ]
     },
     {
       "name": "sync-internships",
       "category": "Career & Jobs",
       "triggers": "`/sync-internships`, `sync internships to notion\\`",
       "description": "Use when syncing opportunity-finder results and tailored resume PDFs into Kanchan's Notion Internship Applications Tracker, independently verifying every live job URL for missed Skills Not Learned gaps and uploading the best PDF per company. Trigger on /sync-internships, \\\"sync internships to notion\\\", or pasting opportunity-finder picks with resume folders.",
-      "path": "skills/sync-internships/SKILL.md"
+      "path": "skills/sync-internships/SKILL.md",
+      "directory": "skills/sync-internships",
+      "files": [
+        "skills/sync-internships/SKILL.md",
+        "skills/sync-internships/scripts/sync_to_notion.py"
+      ]
     },
     {
       "name": "update-claude-skills",
       "category": "Repo & Skill Ops",
-      "triggers": "`/github`, `/kanchan-nath`, `/claude-code-skills`",
+      "triggers": "`/github`, `/update-claude-skills`, `update skill`",
       "description": "Automatically ingests any new or updated AI agent skill into Kanchan's GitHub repository https://github.com/kanchan-nath/claude-code-skills. Trigger this skill whenever Kanchan attaches or shares a skill file (SKILL.md, .skill zip archive, or folder), asks to 'update skill', 'add this skill to my repo', 'upload skill to github', or invokes '/update-claude-skills'. Handles extracting/placing files into skills/<skill-name>/, running sync_skills.py, updating README.md and skills.json, running CI validation, and pushing to GitHub origin main.",
-      "path": "skills/update-claude-skills/SKILL.md"
+      "path": "skills/update-claude-skills/SKILL.md",
+      "directory": "skills/update-claude-skills",
+      "files": [
+        "skills/update-claude-skills/SKILL.md"
+      ]
     },
     {
       "name": "yt-long-script-writer",
       "category": "Video & Scriptwriting",
       "triggers": "`/yt-long-script-writer`, `long video script`, `youtube script`",
       "description": "Write retention-engineered long-form YouTube scripts (5-20+ minutes) in Kanchan's Indian English laptop-demo voice, inspired by Ishan Sharma's clarity and curiosity pacing. Scores 5 hook candidates across 21 formulas with hookscore.py, structures 0:00-0:30 Grab-Promise-Stakes and 0:30-0:45 Turn, embeds [LAPTOP SCREEN] / [PATTERN INTERRUPT] beats, open loops, dual CTAs, and runs retention_check.py QA. Trigger on /yt-long-script-writer, \"long video script\", \"youtube script\", \"long form script\", \"tutorial script\", \"laptop demo video\", or \"write my next youtube video\".",
-      "path": "skills/yt-long-script-writer/SKILL.md"
+      "path": "skills/yt-long-script-writer/SKILL.md",
+      "directory": "skills/yt-long-script-writer",
+      "files": [
+        "skills/yt-long-script-writer/SKILL.md",
+        "skills/yt-long-script-writer/references/kanchan-voice.md",
+        "skills/yt-long-script-writer/references/retention-architecture.md",
+        "skills/yt-long-script-writer/scripts/hooks.json",
+        "skills/yt-long-script-writer/scripts/hookscore.py",
+        "skills/yt-long-script-writer/scripts/retention_check.py"
+      ]
     }
   ]
 }

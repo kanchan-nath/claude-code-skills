@@ -94,7 +94,7 @@ def main():
         # Extract triggers from description or common patterns
         triggers = []
         if "/" in desc:
-            slash_cmds = re.findall(r"(/[a-zA-Z0-9_-]+)", desc)
+            slash_cmds = re.findall(r"(?<![A-Za-z0-9_])(/[a-zA-Z0-9_-]+)", desc)
             triggers.extend(slash_cmds)
         quoted = re.findall(r'["\']([^"\']{3,35})["\']', desc)
         if quoted:
@@ -104,12 +104,24 @@ def main():
         
         trigger_str = ", ".join(f"`{t}`" for t in list(dict.fromkeys(triggers))[:3])
 
+        # Enumerate all bundled files inside skills/<skill_name>/ so remote installers fetch scripts & references too
+        bundled_files = []
+        for root, _, filenames in os.walk(d):
+            for fn in sorted(filenames):
+                if fn == ".DS_Store" or "__pycache__" in root:
+                    continue
+                rel = os.path.relpath(os.path.join(root, fn), REPO_ROOT).replace(os.sep, "/")
+                bundled_files.append(rel)
+        bundled_files.sort()
+
         skills.append({
             "name": skill_name,
             "category": category,
             "triggers": trigger_str,
             "description": desc,
-            "path": f"skills/{skill_name}/SKILL.md"
+            "path": f"skills/{skill_name}/SKILL.md",
+            "directory": f"skills/{skill_name}",
+            "files": bundled_files
         })
 
     # 1. Update skills.json

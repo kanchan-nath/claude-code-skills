@@ -20,7 +20,7 @@ Please read the repository at https://github.com/kanchan-nath/claude-code-skills
 and install the '<skill-name>' skill into my agent skills directory.
 ```
 
-The agent will read [`skills.json`](skills.json) or [`skills/<skill-name>/SKILL.md`](skills/) directly and install it into your local environment.
+The agent will read [`skills.json`](skills.json), locate the skill's `directory` (`skills/<skill-name>`) and `files` list (`SKILL.md`, `references/*`, `scripts/*`), and install the entire skill folder (or run `install.sh`) into your local environment so all helper scripts and voice references work out of the box.
 
 ### How Any Agent Selects & Executes a Skill From Just the Repo URL
 

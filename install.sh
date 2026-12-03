@@ -51,10 +51,10 @@ Options:
   -h, --help            Show this help message
 
 Examples:
-  bash install.sh cold-email
-  bash install.sh create-linkedin-post --target antigravity
+  bash install.sh shorts-script-writer
+  bash install.sh yt-long-script-writer --target antigravity
   bash install.sh --all --target claude
-  curl -fsSL ${REPO_RAW_URL}/install.sh | bash -s cold-email
+  curl -fsSL ${REPO_RAW_URL}/install.sh | bash -s shorts-script-writer
 EOF
 }
 
@@ -62,6 +62,14 @@ TARGET="claude"
 TARGET_DIR=""
 SKILL_TO_INSTALL=""
 INSTALL_ALL=false
+TMP_CLONE_DIR=""
+
+cleanup_tmp() {
+  if [[ -n "${TMP_CLONE_DIR:-}" && -d "${TMP_CLONE_DIR:-}" ]]; then
+    rm -rf "$TMP_CLONE_DIR"
+  fi
+}
+trap cleanup_tmp EXIT
 
 while [[ $# -gt 0 ]]; do
   case "$1" in
@@ -118,6 +126,20 @@ fi
 
 mkdir -p "$TARGET_DIR"
 
+ensure_remote_repo() {
+  local sparse_target="$1"
+  if [[ -n "$TMP_CLONE_DIR" && -d "$TMP_CLONE_DIR/repo" ]]; then
+    return 0
+  fi
+
+  TMP_CLONE_DIR=$(mktemp -d)
+  if git clone --depth 1 --filter=blob:none --sparse "$REPO_GIT_URL" "$TMP_CLONE_DIR/repo" >/dev/null 2>&1; then
+    git -C "$TMP_CLONE_DIR/repo" sparse-checkout set "$sparse_target" >/dev/null 2>&1 || true
+  else
+    git clone --depth 1 "$REPO_GIT_URL" "$TMP_CLONE_DIR/repo" >/dev/null 2>&1
+  fi
+}
+
 install_single_skill() {
   local skill="$1"
   local dest="${TARGET_DIR}/${skill}"
@@ -125,28 +147,23 @@ install_single_skill() {
 
   # Check if local repository
   local script_dir
-  script_dir="$(cd "$(dirname "${BASH_SOURCE[0]}")" 2>/dev/null && pwd || echo "")"
+  script_dir="$(cd "$(dirname "${BASH_SOURCE[0]:-}")" 2>/dev/null && pwd || echo "")"
   if [[ -n "$script_dir" && -d "${script_dir}/skills/${skill}" ]]; then
+    rm -rf "$dest"
     mkdir -p "$dest"
-    cp -R "${script_dir}/skills/${skill}/"* "$dest/"
-    echo "✓ '${skill}' installed successfully from local workspace."
+    cp -R "${script_dir}/skills/${skill}/." "$dest/"
+    echo "✓ '${skill}' installed successfully from local workspace (all scripts & references included)."
     return 0
   fi
 
-  # Remote installation via git sparse-checkout or clone
-  local tmp_dir
-  tmp_dir=$(mktemp -d)
-  trap 'rm -rf "$tmp_dir"' EXIT
+  # Remote installation via sparse-checkout (or shallow clone fallback)
+  ensure_remote_repo "skills/${skill}"
 
-  git clone --depth 1 --filter=blob:none --sparse "$REPO_GIT_URL" "$tmp_dir/repo" >/dev/null 2>&1 || {
-    # Fallback to shallow clone if sparse not supported
-    git clone --depth 1 "$REPO_GIT_URL" "$tmp_dir/repo" >/dev/null 2>&1
-  }
-
-  if [[ -d "$tmp_dir/repo/skills/${skill}" ]]; then
+  if [[ -d "$TMP_CLONE_DIR/repo/skills/${skill}" ]]; then
+    rm -rf "$dest"
     mkdir -p "$dest"
-    cp -R "$tmp_dir/repo/skills/${skill}/"* "$dest/"
-    echo "✓ '${skill}' installed successfully."
+    cp -R "$TMP_CLONE_DIR/repo/skills/${skill}/." "$dest/"
+    echo "✓ '${skill}' installed successfully (all scripts & references included)."
   else
     echo "Error: Skill '${skill}' not found in repository." >&2
     exit 1
@@ -155,6 +172,10 @@ install_single_skill() {
 
 if [[ "$INSTALL_ALL" = true ]]; then
   echo "Installing all ${#AVAILABLE_SKILLS[@]} skills to ${TARGET_DIR}..."
+  local_dir="$(cd "$(dirname "${BASH_SOURCE[0]:-}")" 2>/dev/null && pwd || echo "")"
+  if [[ -z "$local_dir" || ! -d "${local_dir}/skills" ]]; then
+    ensure_remote_repo "skills"
+  fi
   for s in "${AVAILABLE_SKILLS[@]}"; do
     install_single_skill "$s"
   done

@@ -30,7 +30,7 @@ If Kanchan's raw input has spelling or grammar slips, **fix grammar silently** w
 
 Never guess the opening line. The first **1-3 seconds (8-16 words)** decide whether the viewer swipes away.
 
-1. Draft **4-5 distinct hook candidates** using different formulas from `scripts/hooks.json` (read `references/hooks.json` or `references/hooks.md` if needed).
+1. Draft **4-5 distinct hook candidates** using different formulas from `scripts/hooks.json` (read `scripts/hooks.json` or `references/hooks.md` if needed).
    - Never open with "Hey guys", "Hello everyone", or "Today I'll show you".
    - Make sure the hook works with zero context and pairs cleanly with a laptop screen visual.
 2. Save candidates to a temporary file or pass them to `hookscore.py` and run:
