@@ -37,7 +37,8 @@ CATEGORY_MAP = {
     "sparke-codestyle": "Backend Architecture",
     "sync-hackathons": "Career & Jobs",
     "sync-internships": "Career & Jobs",
-    "update-claude-skills": "Repo & Skill Ops"
+    "update-claude-skills": "Repo & Skill Ops",
+    "yt-long-script-writer": "Video & Scriptwriting"
 }
 
 def parse_frontmatter(content):

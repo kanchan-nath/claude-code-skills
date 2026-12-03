@@ -2,7 +2,7 @@
   "repository": "https://github.com/kanchan-nath/claude-code-skills",
   "description": "Production AI Agent Skills for Claude Code, Antigravity, OpenHands, and Agentic Workflows.",
   "version": "1.0.0",
-  "total_skills": 21,
+  "total_skills": 22,
   "skills": [
     {
       "name": "apply-qa",
@@ -119,8 +119,8 @@
     {
       "name": "shorts-script-writer",
       "category": "Video & Scriptwriting",
-      "triggers": "`/reels`, `modify`, `rewrite`",
-      "description": "Turn a creator's raw, messy script, voice-note transcript, rough idea or bullet points into a polished, spoken-style script for YouTube Shorts, Instagram Reels or TikTok, under 60 seconds, in natural Indian English. Use this whenever the user pastes a raw script and says \"modify\", \"rewrite\", \"polish\", \"make it flow\", \"make it better\", \"under 1 min\", \"for shorts/reels\", or asks for a hook, storytelling flow, outcome, benefit, experience, CTA or a script from a topic, even if they never say the word \"skill\" or \"script writing\". Also use when the user says \"do the same for this script\" after an earlier Shorts rewrite in the conversation.",
+      "triggers": "`/shorts-script-writer`, `/topics`, `shorts script`",
+      "description": "Write or rewrite high-retention YouTube Shorts, Reels, and TikTok scripts under 60 seconds in Kanchan's natural Indian English laptop-demo voice. Scores hooks deterministically across 21 proven formulas, engineers 3-second visual pattern breaks and loop-back endings, and silently fixes grammar while preserving authentic spoken cadence. Trigger on /shorts-script-writer, \"shorts script\", \"reels script\", \"under 60s\", \"rewrite this for shorts\", or raw voice notes/topics meant for short-form video.",
       "path": "skills/shorts-script-writer/SKILL.md"
     },
     {
@@ -150,6 +150,13 @@
       "triggers": "`/github`, `/kanchan-nath`, `/claude-code-skills`",
       "description": "Automatically ingests any new or updated AI agent skill into Kanchan's GitHub repository https://github.com/kanchan-nath/claude-code-skills. Trigger this skill whenever Kanchan attaches or shares a skill file (SKILL.md, .skill zip archive, or folder), asks to 'update skill', 'add this skill to my repo', 'upload skill to github', or invokes '/update-claude-skills'. Handles extracting/placing files into skills/<skill-name>/, running sync_skills.py, updating README.md and skills.json, running CI validation, and pushing to GitHub origin main.",
       "path": "skills/update-claude-skills/SKILL.md"
+    },
+    {
+      "name": "yt-long-script-writer",
+      "category": "Video & Scriptwriting",
+      "triggers": "`/yt-long-script-writer`, `long video script`, `youtube script`",
+      "description": "Write retention-engineered long-form YouTube scripts (5-20+ minutes) in Kanchan's Indian English laptop-demo voice, inspired by Ishan Sharma's clarity and curiosity pacing. Scores 5 hook candidates across 21 formulas with hookscore.py, structures 0:00-0:30 Grab-Promise-Stakes and 0:30-0:45 Turn, embeds [LAPTOP SCREEN] / [PATTERN INTERRUPT] beats, open loops, dual CTAs, and runs retention_check.py QA. Trigger on /yt-long-script-writer, \"long video script\", \"youtube script\", \"long form script\", \"tutorial script\", \"laptop demo video\", or \"write my next youtube video\".",
+      "path": "skills/yt-long-script-writer/SKILL.md"
     }
   ]
 }

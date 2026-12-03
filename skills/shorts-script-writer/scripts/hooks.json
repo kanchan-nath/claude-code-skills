@@ -1,0 +1,269 @@
+{
+  "version": "1.1",
+  "note": "21 hook formulas adapted for Kanchan's YouTube & Shorts scripts (Indian English, laptop-demo + talking-head). A hook must confirm the topic/title in the first line, open a curiosity gap the viewer wants closed, and show or promise real proof early.",
+  "rules": [
+    "Confirm the topic in the first sentence. Never open with 'Hey guys', 'Welcome back', or channel intro.",
+    "One idea per hook. Two promises in one hook kills both.",
+    "Specific numbers and real tool names beat vague hype words.",
+    "Show the laptop screen, terminal, or artifact inside 3-20 seconds if you promised one.",
+    "Write how you actually speak out loud: 9-24 words for a clean single-breath opening."
+  ],
+  "hooks": [
+    {
+      "id": "the-statistic",
+      "name": "The Statistic",
+      "shape": "A sharp number the viewer did not know, stated flat, then what it means for them.",
+      "example": "90% of students use ChatGPT wrong for coding, and it shows in their projects.",
+      "fails_when": "Dies if the number is vague or made up. Only use a real, checkable number.",
+      "match": [
+        "\\b\\d+(\\.\\d+)?\\s?%",
+        "\\b\\d+ (out of|in) \\d+\\b",
+        "\\b\\d{2,}(,\\d{3})+\\b"
+      ]
+    },
+    {
+      "id": "someone-elses-result",
+      "name": "Someone Else's Result",
+      "shape": "A named person or real company outcome, then the breakdown.",
+      "example": "This solo developer built a zero-dependency Node.js tool and crossed 1,000 users in two weeks. Here is how.",
+      "fails_when": "Do not invent numbers. If you cannot name the source, use another formula.",
+      "match": [
+        "\\bthis (channel|guy|creator|account|developer|student)\\b",
+        "\\bwent from .* to\\b",
+        "\\bin (a|one|two|three|\\d+) (week|month|year|day)s?\\b"
+      ]
+    },
+    {
+      "id": "the-mistake",
+      "name": "The Mistake",
+      "shape": "Name the exact mistake the viewer is making right now on their laptop or workflow.",
+      "example": "You are still paying for five AI tools when one free local setup replaces all of them.",
+      "fails_when": "Only works if the mistake is genuinely common and verifiable in two seconds.",
+      "match": [
+        "\\byou('re| are) (probably |still )?(doing|making|using|paying|wasting)\\b",
+        "\\bthe (mistake|reason) (everyone|most people|nobody)\\b",
+        "\\bstop (doing|using)\\b"
+      ]
+    },
+    {
+      "id": "contrarian-flip",
+      "name": "Contrarian Flip",
+      "shape": "State the common advice everyone repeats, then flip it with real experience.",
+      "example": "Everyone says learn ten frameworks before applying. I got more traction with one working product.",
+      "fails_when": "Needs real proof on screen within 15 seconds or it sounds like empty hot-take bait.",
+      "match": [
+        "\\beveryone (says|thinks|tells you)\\b",
+        "\\bis (actually )?wrong\\b",
+        "\\bnobody (tells|talks about)\\b"
+      ]
+    },
+    {
+      "id": "the-reveal",
+      "name": "The Reveal",
+      "shape": "Promise to show the exact workflow, code, or prompt live on your laptop screen.",
+      "example": "Look at my screen. I am going to show you the exact script that automated my daily workflow.",
+      "fails_when": "You must actually show the screen early, not talk about showing it for two minutes.",
+      "match": [
+        "\\bI('m| am) going to show you\\b",
+        "\\bhere('s| is) (the|exactly)\\b",
+        "\\bon (my )?screen\\b"
+      ]
+    },
+    {
+      "id": "the-superlative",
+      "name": "The Superlative",
+      "shape": "The fastest, cleanest, or simplest way to do a real developer or creator task.",
+      "example": "This is the fastest way to deploy a full-stack backend in under five minutes.",
+      "fails_when": "Superlatives sound fake unless you show why it beat the slower option.",
+      "match": [
+        "\\bthe (best|worst|fastest|easiest|only|simplest)\\b",
+        "\\bnumber one\\b"
+      ]
+    },
+    {
+      "id": "the-clock",
+      "name": "The Clock",
+      "shape": "Bound a concrete laptop result inside an exact time limit.",
+      "example": "In the next four minutes on my laptop, you will see how to build and test this API from scratch.",
+      "fails_when": "The clock must match the real demo time. Do not lie about time.",
+      "match": [
+        "\\bin (the next )?\\d+ (seconds|minutes|hours)\\b",
+        "\\bby the end of this video\\b",
+        "\\bunder \\d+\\b"
+      ]
+    },
+    {
+      "id": "i-tried-it",
+      "name": "I Tried It",
+      "shape": "First-person experiment on your own project with a real stake or cost.",
+      "example": "I replaced my entire backend dependencies with native Node.js for 14 days so you don't have to guess.",
+      "fails_when": "Needs real effort, time, or risk behind it.",
+      "match": [
+        "\\bI (tried|spent|tested|let|gave|replaced|built)\\b",
+        "\\bfor \\d+ (days|weeks|months|hours)\\b",
+        "\\bso you don'?t have to\\b"
+      ]
+    },
+    {
+      "id": "the-question",
+      "name": "The Question",
+      "shape": "Ask the exact anxious or practical question sitting in a student or builder's head.",
+      "example": "Why do your college projects never get shortlisted even when the UI looks clean?",
+      "fails_when": "Must be a question the viewer actually cares about, not trivia.",
+      "match": [
+        "^(why|how|what|when|should|can|do|does|is|will)\\b",
+        "\\?\\s*$"
+      ]
+    },
+    {
+      "id": "the-before-after",
+      "name": "Before and After",
+      "shape": "Two contrasting states shown on screen, one clean jump between them.",
+      "example": "This was my messy workflow before. This is my laptop setup now. Same work, half the time.",
+      "fails_when": "Only works if you visually show both states on screen.",
+      "match": [
+        "\\bbefore\\b.*\\bafter\\b",
+        "\\bthis was\\b.*\\bthis is\\b",
+        "\\bused to\\b"
+      ]
+    },
+    {
+      "id": "the-teardown",
+      "name": "The Teardown",
+      "shape": "Open a real tool, repo, or system on your laptop and break down how it works.",
+      "example": "I pulled the top 5 open-source AI agent repos on GitHub and broke down what makes them work.",
+      "fails_when": "Name exact sample count and what you actually inspected.",
+      "match": [
+        "\\b(broke|break|breaking) (it |them )?down\\b",
+        "\\bteardown\\b",
+        "\\banalys(ed|is|e)|analyz(ed|e)\\b",
+        "\\bI pulled\\b"
+      ]
+    },
+    {
+      "id": "the-stack",
+      "name": "The Stack",
+      "shape": "Two named tools combined on screen into one practical outcome.",
+      "example": "Redis plus BullMQ on a free Node server handles background jobs without crashing your app.",
+      "fails_when": "Both tools must actually be shown working together.",
+      "match": [
+        "\\b\\w+ (plus|\\+) \\w+\\b",
+        "\\bcombine\\b",
+        "\\btogether\\b"
+      ]
+    },
+    {
+      "id": "the-warning",
+      "name": "The Warning",
+      "shape": "Stop the viewer before they waste time or break their project.",
+      "example": "Do not push another resume or project link until you fix this one thing on GitHub.",
+      "fails_when": "If the warning is tiny, it feels like clickbait. Keep it real.",
+      "match": [
+        "\\bdo not\\b",
+        "\\bdon'?t (upload|post|publish|start|push|install|learn)\\b",
+        "\\bbefore you\\b",
+        "\\bstop\\b"
+      ]
+    },
+    {
+      "id": "the-list",
+      "name": "The List",
+      "shape": "A counted set of tools, steps, or mistakes with the exact number upfront.",
+      "example": "5 free AI coding agents on my laptop that still work when your Claude limit runs out.",
+      "fails_when": "Every item in the list must earn its spot and be distinct.",
+      "match": [
+        "^\\d+ \\w+",
+        "\\b(here are|these are|there are) \\d+\\b"
+      ]
+    },
+    {
+      "id": "the-receipt",
+      "name": "The Receipt",
+      "shape": "Show the real dashboard, terminal output, or live app first, then explain.",
+      "example": "This is my live Render dashboard serving 100+ students right now. Here is how I built it.",
+      "fails_when": "Must show real proof on screen immediately.",
+      "match": [
+        "\\bthis is (the|my)\\b",
+        "\\bscreenshot\\b",
+        "\\bproof\\b",
+        "\\bdashboard\\b",
+        "\\breceipts?\\b"
+      ]
+    },
+    {
+      "id": "the-insider",
+      "name": "The Insider",
+      "shape": "Point out a real feature, report, or workflow buried inside a tool most people ignore.",
+      "example": "GitHub gives students free pro tools most freshers never even open. Watch this.",
+      "fails_when": "Never fake secret access; point to real hidden features.",
+      "match": [
+        "\\b(nobody|almost nobody|most people|most students) (knows?|opens?|uses?|checks?)\\b",
+        "\\bhidden\\b",
+        "\\bburied\\b"
+      ]
+    },
+    {
+      "id": "the-impossible",
+      "name": "The Impossible Claim",
+      "shape": "State something that sounds hard or impossible, then demo it live.",
+      "example": "You can build a working reverse proxy in Node.js with zero external packages. Let me show you.",
+      "fails_when": "Proof on laptop screen must start within 15 seconds.",
+      "match": [
+        "\\bwithout\\b",
+        "\\bnever\\b",
+        "\\bin one\\b",
+        "\\bzero\\b"
+      ]
+    },
+    {
+      "id": "the-comparison",
+      "name": "The Comparison",
+      "shape": "Test two real tools or approaches side by side on your laptop and name the winner.",
+      "example": "I ran the same backend task on Express vs Fastify on my MacBook. One failed under load.",
+      "fails_when": "Name what lost and why.",
+      "match": [
+        "\\bvs\\.?\\b",
+        "\\bversus\\b",
+        "\\bwhich (one )?(is|wins|works)\\b",
+        "\\bsame .* (three|two) ways\\b"
+      ]
+    },
+    {
+      "id": "the-origin",
+      "name": "The Origin",
+      "shape": "Show the exact file, habit, or starting point behind a real build.",
+      "example": "Every project I ship starts from this single context file on my laptop. Here is what's inside.",
+      "fails_when": "Use sparingly for real workflows you actually rely on.",
+      "match": [
+        "\\bevery (video|post|project) .* starts\\b",
+        "\\bit all (starts|started)\\b",
+        "\\bthe (real )?reason\\b"
+      ]
+    },
+    {
+      "id": "the-deadline",
+      "name": "The Deadline",
+      "shape": "A real recent shift in tech, AI, or hiring that affects viewers right now.",
+      "example": "AI coding tools just changed this month, and old tutorial workflows are already slowing you down.",
+      "fails_when": "Only use when something genuinely changed recently.",
+      "match": [
+        "\\b(this|next|last) (week|month|year)\\b",
+        "\\bis changing|just changed\\b",
+        "\\bno longer\\b",
+        "\\bas of\\b"
+      ]
+    },
+    {
+      "id": "the-direct-address",
+      "name": "The Direct Address",
+      "shape": "Call out the exact viewer in the first six words.",
+      "example": "If you are in college trying to build real AI projects, stop watching 10-hour tutorials.",
+      "fails_when": "Broad address ('if you use internet') dies. Name the exact person.",
+      "match": [
+        "^if you\\b",
+        "\\bfor (anyone|everyone|students|developers|people) who\\b",
+        "\\byou specifically\\b"
+      ]
+    }
+  ]
+}

@@ -1,144 +1,112 @@
 ---
 name: shorts-script-writer
-description: Turn a creator's raw, messy script, voice-note transcript, rough idea or bullet points into a polished, spoken-style script for YouTube Shorts, Instagram Reels or TikTok, under 60 seconds, in natural Indian English. Use this whenever the user pastes a raw script and says "modify", "rewrite", "polish", "make it flow", "make it better", "under 1 min", "for shorts/reels", or asks for a hook, storytelling flow, outcome, benefit, experience, CTA or a script from a topic, even if they never say the word "skill" or "script writing". Also use when the user says "do the same for this script" after an earlier Shorts rewrite in the conversation.
+description: Write or rewrite high-retention YouTube Shorts, Reels, and TikTok scripts under 60 seconds in Kanchan's natural Indian English laptop-demo voice. Scores hooks deterministically across 21 proven formulas, engineers 3-second visual pattern breaks and loop-back endings, and silently fixes grammar while preserving authentic spoken cadence. Trigger on /shorts-script-writer, "shorts script", "reels script", "under 60s", "rewrite this for shorts", or raw voice notes/topics meant for short-form video.
 ---
 
-# Shorts Script Writer (Indian English, under 60 seconds)
+# Shorts Script Writer (Kanchan Edition - Indian English + Laptop Demo)
 
-This skill turns raw creator material into a short-form script that sounds like the creator talking, not like an ad or a textbook. The creator pastes something rough: broken grammar, jumbled order, a pasted link, half an idea. Your job is to keep their idea, their experience and their voice, and rebuild it so every line pulls the viewer to the next line.
+Turns either a **raw messy script / voice note** (even with grammar errors) OR a **fresh topic / laptop demo idea** into a scroll-stopping short-form script under 60 seconds that sounds unmistakably like Kanchan talking on camera.
 
-Why this matters: on Shorts, viewers decide in about one to two seconds whether to stay. Retention is what the algorithm rewards. So every word must be doing a job, and the order of lines matters as much as the lines themselves.
+Why this structure works: on Shorts, CTR does not matter; **Viewed vs Swiped Away** (target 75%+, never under 60%) and **Completion + Loop Rate** (70%+ triggers aggressive feed push) decide everything. Every line must pull the viewer to the next line, with a visual shift every ~3 seconds.
 
-## Workflow
+---
 
-Follow these steps in order. Do them silently; the user only wants the finished script unless they ask for the reasoning.
+## Step 1: Load Voice & Grounding Context
 
-### Step 1: Read the raw script and extract the core
+1. Read `references/indian-english-voice.md` before writing.
+2. If the topic references Kanchan's own projects, background, or stats (`StudeQ`, `Nexus`, `ScanBeforeEat`, `Dorami`, `SpeakUp AI`, NIT Durgapur, Outlier AI), read `/Users/kanchannath/Coding/Now_Myself/context/full_profile.md` (or fetch `https://raw.githubusercontent.com/kanchan-nath/know_about_me/main/context/full_profile.md` if remote). Never fabricate facts, user counts, or results.
+3. Extract the 5 core inputs (from Kanchan's pasted draft or prompt):
+   - **One idea**: one crisp takeaway wins; cut secondary tangents.
+   - **Target viewer**: one specific student, developer, or AI learner ("you").
+   - **Real laptop proof / experience**: what Kanchan actually opened, built, tested, or noticed on his screen.
+   - **Viewer payoff**: concrete win (saves time, avoids a trap, learns a free workflow).
+   - **Single close**: either a clean **loop-back line** feeding into Line 1, or **one** comment/subscribe ask.
 
-Pull out five things from the raw text. If one is missing, build it from what is there. Do not invent facts, numbers, tools or results the creator did not mention.
+If Kanchan's raw input has spelling or grammar slips, **fix grammar silently** while keeping his natural Indian English phrasing and thought order.
 
-1. **The one idea.** What single thing should the viewer walk away with? If the raw script has several ideas, pick the strongest one and fold the others in as support. One well-landed point beats five rushed ones.
-2. **The viewer.** Who is watching? (Students, beginners, job seekers, developers.) Write to that person with "you".
-3. **The creator's experience.** What did the creator actually do, try, feel or find? This is the trust-builder. Keep it first-person and specific ("I opened ChatGPT and asked...").
-4. **The outcome or benefit.** What does the viewer gain? (Saves time, never gets stuck, safer career, free options.) State it plainly, once, near the end.
-5. **The CTA.** What should the viewer do next? (Comment, subscribe, try something, check the link.) Keep it to one ask, two at most.
+---
 
-### Step 2: Choose the structure
+## Step 2: Score Hooks Deterministically (21 Formulas)
 
-Use this default spine for ~45-60 seconds. Adapt the labels to the story; do not force all of them.
+Never guess the opening line. The first **1-3 seconds (8-16 words)** decide whether the viewer swipes away.
 
-| Block | Time | Job |
-|---|---|---|
-| Hook | 0-3s | Stop the scroll. Curiosity, a bold claim, a relatable pain, or a surprising number |
-| Problem or Question | 3-10s | Make the viewer feel "this is about me" |
-| Experience | 10-25s | What the creator did or found. Proof that this is real |
-| Action or Solution | 25-40s | What changed, what was built, what to do |
-| Outcome or Takeaway | 40-52s | The benefit, in one clean line |
-| CTA | 52-58s | One ask. End quickly, no long outro |
+1. Draft **4-5 distinct hook candidates** using different formulas from `scripts/hooks.json` (read `references/hooks.json` or `references/hooks.md` if needed).
+   - Never open with "Hey guys", "Hello everyone", or "Today I'll show you".
+   - Make sure the hook works with zero context and pairs cleanly with a laptop screen visual.
+2. Save candidates to a temporary file or pass them to `hookscore.py` and run:
+   ```bash
+   python3 scripts/hookscore.py /tmp/shorts_hooks.txt
+   ```
+   *(Paths relative to this skill folder; resolve full skill path when running.)*
+3. Pick the top-scoring hook that also sounds natural spoken aloud by Kanchan (target `VERDICT >= 70` or fix the weakest property named by `hookscore.py`), and keep the runner-up hook as an alternate option.
+4. Write **first-frame `[ON SCREEN TEXT]`** (3-6 punchy words) that complements the spoken hook instead of repeating it word-for-word.
 
-Pick the story shape that fits the raw material:
+---
 
-- **News to Action** (current event, then what the creator did about it). Hook with the news, pose the fear question, give the honest answer, show the creator's action, end with the lesson.
-- **Pain to Fix** (a problem the viewer has, then the creator's fix). Hook with the list or the pain, name the frustrating moment, say "that used to happen to me", give the fix, give the resource, end with the CTA.
-- **Myth to Truth** (a common belief, then the correction).
-- **Tutorial in 3 steps** (never more than three steps in under a minute; cognitive load kills retention).
+## Step 3: Build the High-Retention Spine
 
-### Step 3: Write the lines with flow
+Pick the pacing target:
+- **Quick Tip / Punchy Demo (25-35s):** `65-85 spoken words`
+- **Default Story / Laptop Walkthrough (<60s):** `115-138 spoken words` (aim to finish at ~54-57s at ~2.4 words/sec so viewers don't swipe off at 0:59)
 
-This is the heart of the skill. Each line must hand the viewer to the next one. Use these linking techniques:
+Pick the story shape:
+- **Pain to Laptop Fix**: Hook with frustration -> "Look at my screen" -> 1-2 step fix -> Result -> Loop/CTA.
+- **News / Shift to Action**: Hook with shift -> Honest uncertainty -> What Kanchan tested on laptop -> Takeaway.
+- **Myth to Proof**: Contrarian claim -> Show proof on laptop immediately -> Lesson.
+- **3-Step Mini-Tutorial**: Never more than 3 steps under 60 seconds.
 
-- **Open loop.** Raise a question or tension in the hook and pay it off at the end. ("Will AI replace jobs more, or less?" ... answered in the takeaway.)
-- **Bridge words.** Start lines with connectors that carry momentum: "So", "But", "That's when", "Now", "Then", "Because", "And here's the thing".
-- **Problem to Experience to Action to Result.** Each block's last line should set up the next block's first line.
-- **One idea per line.** Short sentences. Break at breath points.
-- **Pattern interrupt.** If the script runs past ~30 seconds, change something: a short punchy line, a question, or a shift in tone.
+### Retention Mechanics (Mandatory)
+- **Visual change every ~3 seconds**: Alternate `[FACECAM]`, `[LAPTOP SCREEN]`, `[ZOOM ON CODE / UI]`, and `[TEXT POPUP]`. A static 55-second talking head leaks retention.
+- **Bridge words between every beat**: Start transitions with `"So"`, `"But"`, `"Now watch"`, `"That's when"`, `"Because"`, `"And here's the catch"`.
+- **Mid-Short Pattern Interrupt (~25-35s)**: Drop one unexpected twist, zoom cut, or sharp 3-word punch line before viewers drift.
+- **Loop-Back or Single Close**: Either end with a bridge phrase that loops cleanly back into Hook Line 1 (for >100% average view duration), OR give one tight reason to comment/subscribe. Never stack 3 asks.
 
-### Step 4: Apply the Indian English voice
+---
 
-Read `references/indian-english-voice.md` before finalizing. Short version: write the way a confident Indian creator speaks to a friend. Simple words, short sentences, natural fillers used sparingly ("honestly", "see", "basically", "right?"), Indian spelling and phrasing where natural, and no stiff, corporate or American-slang wording. Keep the creator's own words where they are already good.
+## Step 4: Anti-Slop & Spoken-Aloud Check
 
-### Step 5: Fit the time
+Before finalizing, verify every line:
+- Zero em-dashes (`—`), zero curly quotes, zero AI slop words (`leverage`, `delve`, `seamless`, `game-changer`, `unlock`, `supercharge`).
+- Every sentence reads cleanly in one breath (mostly 6-14 words).
+- Grammar is clean and natural Indian English (sounds like Kanchan talking to a friend/junior, Ishan Sharma-style curiosity + energy, zero fake American slang).
+- Spoken word count strictly fits target duration.
+- No invented stats, tool claims, or URLs spoken aloud (say `"the link is in the description"` or `"pinned comment"` instead).
 
-Spoken pace for Shorts is about 2.3 to 2.5 words per second. Use these targets (spoken words only, not labels):
+---
 
-| Target | Word count |
-|---|---|
-| 30 seconds | 65-80 |
-| 45 seconds | 100-115 |
-| Under 60 seconds (default when user says "under 1 min") | 120-140 |
+## Output Format
 
-Aim to finish 2-3 seconds before 60 seconds, because the retention graph tends to drop sharply right at the end. If the draft is over, cut in this order: repeated ideas, filler lines, extra examples, then softer details. Never cut the hook, the experience or the outcome.
+Show:
+1. **Top Hook + Runner-Up** (with `hookscore.py` verdict & formula name) + **First-Frame On-Screen Text**.
+2. **Final Script** in clean beat blocks with `[CAMERA / LAPTOP]` cues and **Spoken** lines separated cleanly so Kanchan can read & record fast.
+3. **Word count & estimated runtime** (at ~145 WPM).
 
-### Step 6: Run the quality checklist
+```markdown
+### Hook Pick
+- **Winner (`XX` - Formula Name):** "..."
+- **Runner-up (`XX` - Formula Name):** "..."
+- **First-Frame Text (0-2s):** `...`
 
-Before sending, check every item:
+### Shorts Script (~XX words | ~XX sec)
 
-- The first line works with no context and would make you stop scrolling.
-- The hook does not start with "Hey guys", "Hello everyone", the channel name or a greeting.
-- Every line links to the next. Read it aloud mentally: does it sound like one continuous thought?
-- There is real experience in it (first person, specific action), not just advice.
-- The outcome or benefit is stated plainly, once.
-- Nothing is invented. Every fact, number, tool name and link came from the creator.
-- Word count fits the target.
-- There is exactly one main CTA.
-- No sentence is long enough to need two breaths.
-- The tone is Indian English, natural, and sounds like the creator.
+**0-3s | Hook** `[FACECAM -> LAPTOP PEEK]`
+Spoken line...
 
-## Output format
+**3-12s | Problem / Context** `[LAPTOP SCREEN: ...]`
+Spoken line...
 
-Unless the user asks otherwise, reply with only the script, using bold block labels and plain spoken lines under each. No intro sentence, no explanation, and no closing offer of extra options or next steps. Match this layout:
+**12-28s | Live Demo / Action** `[ZOOM ON SCREEN: ...]`
+Spoken line...
 
+**28-35s | Pattern Interrupt / Catch** `[CUT BACK TO FACECAM]`
+Spoken line...
+
+**35-52s | Payoff** `[LAPTOP RESULT]`
+Spoken line...
+
+**52-57s | Close / Loop** `[FACECAM]`
+Spoken line...
 ```
-**Hook**
-[line(s)]
 
-**Problem**
-[line(s)]
-
-**Experience**
-[line(s)]
-
-**Solution**
-[line(s)]
-
-**Takeaway**
-[line(s)]
-```
-
-Rules for the output:
-
-- Use normal capitalisation and standard punctuation, even if the creator wrote in lowercase.
-- Put the spoken words only under each label. Put on-screen text, B-roll or camera notes in square brackets only if the user asked for visuals.
-- Do not add word counts, timestamps or commentary unless asked.
-- If the raw script contains a link, do not read the URL aloud. Replace it with "the link is in the description" (or "pinned in the comments") and keep the resource name.
-- Stop after the script.
-
-If the user asks for extras (titles, description, hashtags, caption, on-screen text, thumbnail text, B-roll plan, a Hindi or Hinglish version, a 30-second cut), deliver exactly what they asked for in the same reply, using `references/extras.md`.
-
-## Fixing common problems in raw scripts
-
-| Raw script problem | What to do |
-|---|---|
-| Spelling or grammar mistakes ("heared", "oyu", "buisness") | Fix silently |
-| Several ideas jumbled together | Pick the strongest as the spine, drop or compress the rest |
-| No hook, starts with explanation | Move the most surprising line to the front, or turn the first fact into a question |
-| A pasted link or title in the middle | Turn it into a "link in description" resource line |
-| Claims like "this will benefit you as well as me" | Convert into a concrete viewer benefit |
-| Vague numbers ("some", "many") | Keep vague if the creator was vague; never fabricate a precise number |
-| Creator's experience is thin | Keep what exists, phrase it as first-person action, do not invent details |
-| Too long | Cut repetition first, then examples |
-| CTA is weak ("subscribe me") | Pair it with a reason: a question to answer in comments, then subscribe for the next one |
-
-## Honesty rules
-
-- Do not add fake results, stats, earnings, user counts or timelines.
-- Do not claim a tool does something the creator did not say.
-- Do not make guarantees the creator cannot back ("you will never get stuck"). Soften to what is true ("you won't have to stop and wait").
-- Keep claims about news, jobs or AI risk balanced. Say "nobody knows" when nobody knows.
-
-## Reference files
-
-- `references/hooks.md`: hook formulas with Indian-English examples. Read when the raw script has a weak opening or the user asks for hook options.
-- `references/indian-english-voice.md`: vocabulary, rhythm, do and don't lists. Read before every final draft.
-- `references/examples.md`: before and after examples, including two full worked rewrites. Read when unsure about tone, flow or length.
-- `references/extras.md`: titles, descriptions, hashtags, on-screen text, 30-second cuts and Hinglish versions. Read only when the user asks for extras.
+If Kanchan asks for **spoken-only** (no visual tags) or **extras** (40-char front-loaded title, 3-5 hashtags, description, pinned comment, 30s cut, or Hinglish version), follow `references/extras.md`.
+Wait for Kanchan's feedback: end with **"Ready to record, or want me to tweak any line?"**

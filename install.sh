@@ -29,6 +29,7 @@ AVAILABLE_SKILLS=(
   "sync-hackathons"
   "sync-internships"
   "update-claude-skills"
+  "yt-long-script-writer"
 )
 
 usage() {

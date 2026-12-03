@@ -1,6 +1,6 @@
 # Claude Code & Agent Skills 🧠⚡
 
-[![Skills Count](https://img.shields.io/badge/Skills-21%20Available-blue.svg)](skills.json)
+[![Skills Count](https://img.shields.io/badge/Skills-22%20Available-blue.svg)](skills.json)
 [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
 [![Compatible](https://img.shields.io/badge/Compatible-Claude%20Code%20%7C%20Antigravity%20%7C%20Cursor%20%7C%20OpenHands-orange.svg)](#)
 [![Validation](https://github.com/kanchan-nath/claude-code-skills/actions/workflows/validate-skills.yml/badge.svg)](https://github.com/kanchan-nath/claude-code-skills/actions)
@@ -76,11 +76,12 @@ curl -fsSL https://raw.githubusercontent.com/kanchan-nath/claude-code-skills/mai
 | [`referral`](skills/referral/SKILL.md) | Career & Outreach | `"referral"`, `"refer a friend"`, `"invite link"` | Click-worthy referral promotion packages: LinkedIn post + companion WhatsApp forward message. |
 | [`resume-tailor`](skills/resume-tailor/SKILL.md) | Career & Jobs | `/resume-tailor`, `"tailor my resume"`, `"opportunity-finder results"` | Visits pasted job URLs, aligns `know_about_me` into 1-page high-ATS PDFs, and bundles per-company folders into a `.zip`. |
 | [`seo`](skills/seo/SKILL.md) | Web Development | `/seo`, `"seo review"`, `"audit this file for seo"` | Technical SEO auditor for frontend files (Next.js, HTML) and full repository audits with prioritized fixes. |
-| [`shorts-script-writer`](skills/shorts-script-writer/SKILL.md) | Video & Scriptwriting | `"shorts script"`, `"reels script"`, `"under 60s"` | Transforms rough notes and bullet points into high-hook, natural spoken scripts for YouTube Shorts & Reels (<60s). |
+| [`shorts-script-writer`](skills/shorts-script-writer/SKILL.md) | Video & Scriptwriting | `/shorts-script-writer`, `"shorts script"`, `"under 60s"` | High-retention YouTube Shorts & Reels scripts (<60s) in Kanchan's Indian English laptop-demo voice with deterministic 21-formula hook scoring. |
 | [`sparke-codestyle`](skills/sparke-codestyle/SKILL.md) | Backend Architecture | `"sparke codestyle"`, backend code reviews | Backend codestyle and architectural standard enforcement (Express, Zod, BullMQ, Mongoose, Prisma). |
 | [`sync-hackathons`](skills/sync-hackathons/SKILL.md) | Career & Jobs | `/sync-hackathons`, `"sync hackathons to notion"` | Audits Unstop/hackathon URLs for rules, certificates, and judging criteria, then syncs rows into Notion Hackathons Tracker. |
 | [`sync-internships`](skills/sync-internships/SKILL.md) | Career & Jobs | `/sync-internships`, `"sync internships to notion"` | Audits live job URLs for missed unlearned skills, selects best 1-page PDFs, and uploads rows + PDFs into Notion. |
 | [`update-claude-skills`](skills/update-claude-skills/SKILL.md) | Repo & Skill Ops | `/update-claude-skills`, `"update skill"`, `"add skill to repo"` | Autonomous ingest and sync workflow for publishing updated or new skills to this repository and GitHub. |
+| [`yt-long-script-writer`](skills/yt-long-script-writer/SKILL.md) | Video & Scriptwriting | `/yt-long-script-writer`, `"long video script"`, `"youtube script"` | Retention-engineered long-form YouTube scripts in Kanchan's Indian English laptop-demo voice with `hookscore.py`, open loops, pattern interrupts, and `retention_check.py`. |
 
 ---
 
