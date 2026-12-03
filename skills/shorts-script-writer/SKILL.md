@@ -13,7 +13,7 @@ Why this structure works: on Shorts, CTR does not matter; **Viewed vs Swiped Awa
 
 ## Step 1: Load Voice & Grounding Context
 
-1. Read `references/indian-english-voice.md` before writing.
+1. Read `references/kanchan-voice.md` (Kanchan's real spoken DNA from live dictations) and `references/indian-english-voice.md` before writing.
 2. If the topic references Kanchan's own projects, background, or stats (`StudeQ`, `Nexus`, `ScanBeforeEat`, `Dorami`, `SpeakUp AI`, NIT Durgapur, Outlier AI), read `/Users/kanchannath/Coding/Now_Myself/context/full_profile.md` (or fetch `https://raw.githubusercontent.com/kanchan-nath/know_about_me/main/context/full_profile.md` if remote). Never fabricate facts, user counts, or results.
 3. Extract the 5 core inputs (from Kanchan's pasted draft or prompt):
    - **One idea**: one crisp takeaway wins; cut secondary tangents.
