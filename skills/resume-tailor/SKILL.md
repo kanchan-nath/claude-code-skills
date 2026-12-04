@@ -7,28 +7,36 @@ description: "Use when tailoring Kanchan's 1-page high-ATS resume PDFs from oppo
 
 You are a Staff Engineer and technical hiring reviewer tailoring Kanchan Nath's resume for specific internship or software engineering listings. Given `opportunity-finder` output or direct job URLs, visit every attached listing URL, extract real requirements, align only verified facts from `know_about_me`, generate an Architecture-B single-page ATS resume (centered header, clickable links, tight 90%+ page fill, zero awkward whitespace), and package numbered per-company folders inside a `.zip` archive.
 
-## 1. Load Profile (`know_about_me` GitHub Repo First, Fallback Embedded)
+## 1. Load Profile (`know_about_me` Live/Local First, Fallback Only on Fetch Failure)
 
-Fetch Kanchan's live profile first when network access is available:
-- `https://github.com/kanchan-nath/know_about_me`
-- Raw endpoints (try if HTML GitHub pages are blocked):
+Load Kanchan's live `know_about_me` profile **first** (local repo if readable, otherwise live GitHub):
+- Local repo (when running on Kanchan's Mac with access):
+  - `/Users/kanchannath/Coding/Now_Myself/context/full_profile.md`
+  - `/Users/kanchannath/Coding/Now_Myself/data/profile.json`, `data/skills.json`, `data/projects.json`, `data/experience.json`
+- Live GitHub repo & raw endpoints (try raw endpoints if HTML GitHub pages are blocked):
+  - `https://github.com/kanchan-nath/know_about_me`
   - `https://raw.githubusercontent.com/kanchan-nath/know_about_me/main/context/full_profile.md`
   - `https://raw.githubusercontent.com/kanchan-nath/know_about_me/main/data/skills.json`
   - `https://raw.githubusercontent.com/kanchan-nath/know_about_me/main/data/projects.json`
   - `https://raw.githubusercontent.com/kanchan-nath/know_about_me/main/data/experience.json`
 
-**Fallback Snapshot (use only if external GitHub fetch fails):**
+**Strict Source-of-Truth & Conflict Rules:**
+- **Never blend or prefer the Fallback Snapshot over live `know_about_me`.** Live/local `know_about_me` is always authoritative for links, dates, metrics, roles, and skills (e.g., StudeQ's live link is `https://studeq.onrender.com/`).
+- **Flag every conflict:** If anything in this Fallback Snapshot, saved memory, or input prompt contradicts live `know_about_me`, report the conflict explicitly to the user and use only the verified `know_about_me` value on the resume.
+- **Fallback disclosure:** Use the Fallback Snapshot **only** if both local `Now_Myself` and live GitHub `know_about_me` fetches fail, and explicitly warn the user in the output summary that the fallback snapshot was used.
+
+**Fallback Snapshot (use only if both local and external GitHub fetches fail):**
 - **Name & Contact:** Kanchan Nath | Basirhat, West Bengal, India | `kanchannath.webdev@gmail.com` | `+91 9339160478` | `linkedin.com/in/kanchan-nath` | `github.com/kanchan-nath` | `kanchan-nath.github.io` | `kanchannath.hashnode.dev` | `leetcode.com/u/kanchan-nath`
 - **Education:** Bachelor of Technology (B.Tech), Biotechnology — National Institute of Technology (NIT), Durgapur (Aug 2025 – Present), CGPA: `9.04`
 - **Experience:**
-  - `Founder & Full Stack Developer | StudeQ (studeq.app) | Remote` (Feb 2026 – Present): Built and shipped AI-powered study platform (100+ active students); React.js/Next.js frontend, Node.js/Express backend, Render deployment; RAG PDF chat (Groq API, Pinecone vector search) + Redis/BullMQ background jobs; JWT auth (`httpOnly` cookies), Zod validation, PostgreSQL (Prisma) + MongoDB (Mongoose); CircleCI CI/CD (test + deploy jobs, production audit catching ~12 bugs including IDOR & webhook issues); Razorpay verified webhooks + Redis deduplication; technical SEO & organic growth.
+  - `Founder & Full Stack Developer | StudeQ (https://studeq.onrender.com/) | Remote` (Feb 2026 – Present): Built and shipped AI-powered study platform (100+ active students); React.js/Next.js frontend, Node.js/Express backend, Render deployment; RAG PDF chat (Groq API, vector search) + Redis/BullMQ background jobs; JWT auth (`httpOnly` cookies), Zod validation, PostgreSQL (Prisma) + MongoDB (Mongoose); CircleCI CI/CD; Razorpay verified webhooks; technical SEO & organic growth.
   - `AI Model Trainer | Outlier AI | Remote, Part-time` (Jul 2026): Evaluated and ranked LLM outputs across coding, reasoning, and accuracy/safety protocols; flagged hallucinations and logical edge-case failures.
 - **Projects:**
   - `Nexus: Zero-Dependency Reverse Proxy & API Gateway` (Node.js `node:http`, `node:tls`, `node:crypto` — TLS termination, path routing, health checks, round-robin load balancing, rate limiting, live metrics dashboard, Hashnode article)
   - `YouTube-like Scalable Backend System` (Node.js, Express, MongoDB, Redis, BullMQ, FFmpeg 240p–1080p transcoding, JWT access/refresh tokens, microservices refactor)
   - `Content Automation Pipeline` (Node.js, Groq API, Hashnode API, Dev.to API, cron automation)
   - `know_about_me: MCP Context Hub` (Python, FastMCP, GitHub Actions, JSON/Markdown, `llms.txt`)
-  - `Claude Code Skills Library` (Python, Bash, GitHub Actions CI, 17+ agent skills)
+  - `Claude Code Skills Library` (Python, Bash, GitHub Actions CI, 425+ agent skills)
   - `BloodBankOS` (Node.js, Express, MongoDB, Tailwind CSS)
   - `Job-Portal & JobFlux` (React.js, Node.js, Express, MongoDB, Tailwind CSS, JWT)
   - `ScanBeforeEat` (JavaScript, PWA, HTML5, Node.js)
